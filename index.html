@@ -1,0 +1,4695 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Final Objection</title>
+    <style>
+      :root {
+        --bg: #eee2cb;
+        --wood: #7a4a2b;
+        --wood2: #a8744a;
+        --acc: #86521a;
+        --ink: #2d1d12;
+        --mut: #66513e;
+        --panel: #fffaf0;
+        box-sizing: border-box;
+        color-scheme: light;
+        padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0);
+      }
+      :root[data-sys='id'] {
+        --bg: #dfebdd;
+        --wood: #5c4326;
+        --wood2: #8a6a43;
+        --acc: #1d6a49;
+        --ink: #16291f;
+        --mut: #48604f;
+        --panel: #fbfdf6;
+      }
+      html {
+        background: var(--bg);
+      }
+      * {
+        box-sizing: inherit;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(ellipse at 50% 0, #fffc, #fff0 70%),
+          repeating-linear-gradient(90deg, #0000 0 62px, #7a4a2b12 62px 64px), var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.5 Georgia,
+          'Times New Roman',
+          serif;
+      }
+      main {
+        max-width: 1280px;
+        margin: auto;
+        padding: 12px;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        border-bottom: 3px double var(--acc);
+        padding-bottom: 8px;
+      }
+      h1 {
+        font-size: 1.5rem;
+        margin: 0 auto 0 0;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      h2 {
+        font-size: 1.15rem;
+        margin: 10px 0 4px;
+      }
+      p {
+        margin: 6px 0;
+      }
+      svg {
+        vertical-align: middle;
+      }
+      button {
+        font: inherit;
+        color: var(--ink);
+        background: var(--panel);
+        border: 1px solid var(--acc);
+        border-radius: 8px;
+        padding: 9px 14px;
+        cursor: pointer;
+        min-height: 44px;
+      }
+      button:hover,
+      button:focus-visible {
+        background: var(--bg);
+        outline: 2px solid var(--acc);
+      }
+      button.on {
+        background: var(--acc);
+        color: #fff;
+        font-weight: bold;
+      }
+      button:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 8px 0;
+      }
+      .list {
+        display: grid;
+        gap: 8px;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      }
+      .list button {
+        text-align: left;
+      }
+      small {
+        color: var(--mut);
+        display: block;
+      }
+      button.on small {
+        color: #fff;
+      }
+      .box {
+        background: var(--panel);
+        border-left: 4px solid var(--acc);
+        padding: 12px;
+        margin: 10px 0;
+      }
+      .bar {
+        height: 10px;
+        background: #0001;
+        border: 1px solid var(--acc);
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        background: var(--acc);
+        transition: width 0.6s;
+      }
+      .meters {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 8px;
+        margin: 8px 0;
+      }
+      #rm {
+        background: #fff8;
+        border-radius: 14px;
+        display: block;
+        width: 100%;
+        margin: auto;
+        border: 3px solid var(--wood);
+      }
+      #log {
+        max-height: 280px;
+        overflow-y: auto;
+        background: var(--panel);
+        padding: 8px 12px;
+      }
+      .me {
+        text-align: right;
+        margin-left: 20%;
+      }
+      .them {
+        display: flex;
+        gap: 10px;
+        margin: 6px 10% 10px 0;
+        color: var(--ink);
+      }
+      .them svg {
+        flex: none;
+        color: var(--acc);
+      }
+      input {
+        flex: 1;
+        min-width: 180px;
+        font: inherit;
+        padding: 9px;
+        background: var(--panel);
+        color: var(--ink);
+        border: 1px solid var(--acc);
+      }
+      .curtain {
+        min-height: 70vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        background: repeating-linear-gradient(90deg, var(--panel) 0 30px, var(--bg) 60px);
+        border: 3px double var(--acc);
+        padding: 20px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+      .box ul {
+        margin: 4px 0;
+        padding-left: 20px;
+      }
+      label {
+        flex: 1;
+        min-width: 220px;
+      }
+      label input {
+        display: block;
+        width: 100%;
+      }
+      .court {
+        display: grid;
+        gap: 14px;
+        align-items: start;
+      }
+      @media (min-width: 900px) {
+        .court {
+          grid-template-columns: minmax(0, 1.6fr) minmax(320px, 1fr);
+        }
+        .side {
+          max-height: 86vh;
+          overflow: auto;
+          position: sticky;
+          top: 8px;
+        }
+      }
+      .scale {
+        position: relative;
+        height: 18px;
+        border-radius: 9px;
+        margin: 4px 0;
+        border: 1px solid var(--wood);
+        background: linear-gradient(90deg, #7fb3d5, #f4ecd8 50%, #d98b7a);
+      }
+      .scale i {
+        position: absolute;
+        top: -4px;
+        width: 6px;
+        height: 24px;
+        margin-left: -3px;
+        background: var(--ink);
+        border-radius: 3px;
+        transition: left 0.6s;
+      }
+      .ends {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 0.85rem;
+      }
+      .ends span:last-child {
+        text-align: right;
+      }
+      .tabs {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 4px;
+      }
+      .tabs button {
+        padding: 8px 2px;
+      }
+      .card {
+        display: flex;
+        gap: 10px;
+        background: var(--panel);
+        border-radius: 8px;
+        padding: 10px;
+        margin: 8px 0;
+      }
+      .card svg {
+        flex: none;
+        color: var(--acc);
+      }
+      .card > div {
+        flex: 1;
+      }
+      .time {
+        list-style: none;
+        padding-left: 14px;
+        border-left: 3px solid var(--acc);
+      }
+      .time li {
+        margin: 8px 0;
+      }
+      .folder {
+        background: #ffe7a3;
+        border: 2px solid #b8860b;
+        border-radius: 4px 16px 8px 8px;
+        padding: 8px 10px;
+        margin: 10px 0;
+        color: #2d1d12;
+      }
+      .folder small {
+        color: #66513e;
+      }
+      .folder .card {
+        color: var(--ink);
+      }
+      summary {
+        cursor: pointer;
+        padding: 10px 0;
+      }
+      .play {
+        max-width: 1800px;
+      }
+      @media (min-width: 700px) and (orientation: landscape) {
+        .play {
+          height: 100dvh;
+          display: flex;
+          flex-direction: column;
+          overflow: hidden;
+        }
+        .play header button {
+          padding: 6px 10px;
+        }
+        .play > h2 {
+          margin: 6px 0;
+        }
+        .play .court {
+          flex: 1;
+          min-height: 0;
+          grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr);
+          grid-template-rows: minmax(0, 1fr);
+          align-items: stretch;
+        }
+        .play .court > div {
+          min-height: 0;
+          overflow: auto;
+        }
+        .play .side {
+          position: static;
+          max-height: none;
+        }
+        .play #rm {
+          max-width: calc((100dvh - 250px) * 1.469);
+        }
+      }
+      @media (min-width: 700px) and (orientation: portrait) {
+        .play .court {
+          grid-template-columns: 1fr;
+        }
+        .play #rm {
+          max-width: calc(55dvh * 1.469);
+        }
+        .play .side {
+          position: static;
+          max-height: none;
+        }
+      }
+      .play.focus {
+        position: fixed;
+        inset: 0;
+        z-index: 5;
+        max-width: none;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        padding: 6px;
+        background: var(--bg);
+      }
+      .focus header {
+        padding-bottom: 4px;
+      }
+      .focus h1,
+      .focus > h2,
+      .focus .court > div:first-child .box,
+      .focus [data-a^='lang'],
+      .focus [data-a='exp'],
+      .focus [data-a='reset'] {
+        display: none;
+      }
+      .focus header {
+        justify-content: flex-end;
+      }
+      .play.focus .court {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .play.focus .court > div:first-child {
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+      }
+      .play.focus #rm {
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        object-fit: contain;
+        border: 0;
+        background: #2a1710;
+      }
+      .play.focus .side {
+        flex: none;
+        max-height: 32dvh;
+        overflow: auto;
+        position: static;
+      }
+      .play.focus {
+        padding: 0;
+      }
+      .play.focus header {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        z-index: 3;
+        border: 0;
+        padding: 0;
+      }
+      .play.focus .court {
+        display: block;
+        position: relative;
+      }
+      .play.focus .court > div:first-child {
+        position: absolute;
+        inset: 0;
+      }
+      .play.focus #rm {
+        border-radius: 0;
+        object-fit: fill;
+      }
+      .play.focus .side {
+        position: absolute;
+        left: 8px;
+        right: 8px;
+        bottom: 8px;
+        top: auto;
+        width: auto;
+        max-width: 900px;
+        margin: auto;
+        height: 34dvh;
+        max-height: none;
+        overflow: auto;
+        padding: 0 10px 10px;
+        border-radius: 14px;
+        background: var(--bg);
+        border: 2px solid var(--acc);
+      }
+      .play.focus.nopanel .side {
+        height: auto;
+      }
+      .play.focus.nopanel .side > :not(.handle):not(.tabs) {
+        display: none;
+      }
+      .handle {
+        display: block;
+        width: 100%;
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        margin: 0 0 6px;
+        border-width: 0 0 1px;
+      }
+      .court > div:first-child {
+        position: relative;
+      }
+      #bub {
+        position: absolute;
+        z-index: 2;
+        width: min(460px, 92%);
+        font-size: 1.15rem;
+        line-height: 1.45;
+      }
+      #bub > div {
+        overflow: auto;
+        background: #fff;
+        color: #1b120c;
+        border: 3px solid var(--acc);
+        border-radius: 16px;
+        padding: 10px 16px;
+      }
+      #bub::after {
+        content: '';
+        position: absolute;
+        left: var(--tip);
+        bottom: -12px;
+        margin-left: -10px;
+        border: 10px solid transparent;
+        border-top-color: var(--acc);
+        border-bottom: 0;
+        border-top-width: 12px;
+      }
+      .play.focus .court > div:first-child #bub .box {
+        display: block;
+      }
+      @media (max-width: 699px) {
+        #bub {
+          position: static;
+          width: auto;
+          margin: 8px 0;
+        }
+        #bub::after {
+          display: none;
+        }
+        #bub > div {
+          max-height: none !important;
+        }
+        .play.focus #bub {
+          position: absolute;
+          left: 8px !important;
+          right: 8px;
+          top: 60px !important;
+        }
+        .play.focus #bub > div {
+          max-height: 35dvh !important;
+        }
+      }
+      .play.focus header {
+        top: 12px;
+        left: 12px;
+        gap: 10px;
+      }
+      .play.focus .side {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        padding: 0 16px 16px;
+      }
+      .side > * {
+        margin: 0 0 12px;
+      }
+      .side > :last-child {
+        margin-bottom: 0;
+      }
+      .side .tabs {
+        gap: 8px;
+      }
+      .side .row {
+        gap: 10px;
+        margin: 0 0 12px;
+      }
+      .side h2 {
+        margin: 4px 0 12px;
+      }
+      .side input {
+        margin: 0 8px 8px 0;
+      }
+      .side details > button,
+      .side details > .row > button {
+        margin: 4px 6px 4px 0;
+      }
+      .side .me,
+      .side .them {
+        padding: 10px 12px;
+        margin-bottom: 10px;
+        border: 1px solid var(--acc);
+        border-radius: 12px;
+        background: var(--panel);
+      }
+      .handle {
+        margin: 0 0 12px;
+      }
+      #bub > div {
+        padding: 14px 18px;
+        box-shadow: 0 4px 14px #0006;
+      }
+      #bub p {
+        margin: 8px 0;
+      }
+      @media (max-width: 699px) {
+        #bub {
+          margin: 14px 0;
+        }
+        .play.focus #bub {
+          left: 16px !important;
+          right: 16px;
+          top: 80px !important;
+        }
+      }
+      [data-lv='3'] .scale,
+      [data-lv='3'] .scale + small,
+      [data-lv='4'] .scale,
+      [data-lv='4'] .scale + small {
+        display: none;
+      }
+      #ev {
+        position: absolute;
+        z-index: 1;
+        max-width: min(420px, 62%);
+        padding: 7px 12px;
+        font-size: 0.95rem;
+        line-height: 1.35;
+        background: #1b120cee;
+        color: #fff6df;
+        border: 2px solid #e8c866;
+        border-radius: 10px;
+        pointer-events: none;
+      }
+      @media (max-width: 699px) {
+        .play:not(.focus) #ev {
+          position: static;
+          max-width: none;
+          margin: 8px 0;
+        }
+      }
+      .putus {
+        max-width: 860px;
+        margin: 12px auto;
+      }
+      .panggung {
+        text-align: center;
+        color: #fff3d8;
+        background: radial-gradient(ellipse at 50% 0, #6a4326, #24140d 70%);
+        border: 3px double #e8c866;
+        border-radius: 16px;
+        padding: 18px 12px;
+      }
+      .panggung h2 {
+        margin: 6px 0 14px;
+        font-size: 1.4rem;
+        min-height: 1.5em;
+      }
+      .perkara {
+        color: #e8c866;
+        letter-spacing: 0.04em;
+      }
+      .bilik {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 8px;
+        perspective: 800px;
+      }
+      .bilik.id {
+        grid-template-columns: repeat(3, 1fr);
+        max-width: 560px;
+        margin: auto;
+      }
+      .suara small {
+        color: #d9c7a8;
+        margin-top: 4px;
+      }
+      .isi {
+        position: relative;
+        height: 78px;
+        transform-style: preserve-3d;
+        transition: transform 0.45s;
+      }
+      .bilik.id .isi {
+        height: 120px;
+      }
+      .tutup,
+      .muka {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        border-radius: 9px;
+        border: 2px solid #e8c866;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        line-height: 1.15;
+        padding: 3px;
+      }
+      .tutup {
+        background: repeating-linear-gradient(45deg, #5a2b1d 0 6px, #6b3322 6px 12px);
+        font-size: 1.8rem;
+        color: #e8c866;
+      }
+      .muka {
+        transform: rotateY(180deg);
+        font-size: 0.95rem;
+      }
+      .ya .muka {
+        background: #a8231f;
+        color: #fff;
+      }
+      .tidak .muka {
+        background: #e7f0f7;
+        color: #14324a;
+      }
+      .buka .isi {
+        transform: rotateY(180deg);
+      }
+      .hitung {
+        display: flex;
+        justify-content: center;
+        gap: 36px;
+        margin: 16px 0 4px;
+      }
+      .hitung b {
+        display: block;
+        font-size: 2.6rem;
+        line-height: 1.1;
+      }
+      .hitung > div:first-child b {
+        color: #ff8b7a;
+      }
+      .hitung > div:last-child b {
+        color: #a9d4f5;
+      }
+      .kotak {
+        display: none;
+        position: relative;
+        width: 90px;
+        height: 74px;
+        margin: 0 auto 14px;
+      }
+      .kotak span {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 46px;
+        background: #8a5a2e;
+        border: 3px solid #e8c866;
+        border-radius: 6px;
+      }
+      .kotak span::before {
+        content: '';
+        position: absolute;
+        left: 20px;
+        right: 20px;
+        top: 6px;
+        height: 5px;
+        background: #1b120c;
+        border-radius: 3px;
+      }
+      .kotak i {
+        position: absolute;
+        left: 30px;
+        top: 0;
+        width: 26px;
+        height: 34px;
+        background: #fbf6e8;
+        animation: coblos 1.2s infinite;
+        opacity: 0;
+      }
+      .kotak i:nth-child(2) {
+        animation-delay: 0.4s;
+      }
+      .kotak i:nth-child(3) {
+        animation-delay: 0.8s;
+      }
+      .berunding .kotak {
+        display: block;
+      }
+      @keyframes coblos {
+        0% {
+          transform: translateY(-6px) rotate(-12deg);
+          opacity: 0;
+        }
+        30% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(38px);
+          opacity: 1;
+        }
+      }
+      .lewati {
+        margin-top: 10px;
+      }
+      .selesai .lewati {
+        display: none;
+      }
+      .putus:not(.selesai) .hasil {
+        display: none;
+      }
+      .amar {
+        position: relative;
+        overflow: hidden;
+        text-align: center;
+        background: var(--panel);
+        border: 3px solid var(--wood);
+        border-radius: 16px;
+        padding: 18px 12px;
+        margin: 14px 0;
+      }
+      .stempel {
+        display: inline-block;
+        max-width: 100%;
+        font-size: clamp(1.6rem, 6vw, 3rem);
+        font-weight: bold;
+        text-transform: uppercase;
+        line-height: 1.15;
+        color: #a8231f;
+        border: 6px double #a8231f;
+        border-radius: 10px;
+        padding: 8px 22px;
+        margin: 8px 0;
+        transform: rotate(-4deg);
+      }
+      .ketuk .stempel {
+        animation: cap 0.45s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+      }
+      .ketuk .amar {
+        animation: guncang 0.35s 0.42s;
+      }
+      @keyframes cap {
+        from {
+          transform: rotate(-18deg) scale(3.2);
+          opacity: 0;
+        }
+        to {
+          transform: rotate(-4deg) scale(1);
+          opacity: 1;
+        }
+      }
+      @keyframes guncang {
+        25% {
+          transform: translate(-6px, 3px);
+        }
+        50% {
+          transform: translate(5px, -3px);
+        }
+        75% {
+          transform: translate(-3px, 1px);
+        }
+      }
+      .nasib {
+        font-size: 1.5rem;
+        font-weight: bold;
+        margin-top: 8px;
+        padding: 8px;
+        border-radius: 10px;
+        background: #0000000d;
+      }
+      .nasib.n2 {
+        background: #f2c230;
+        color: #2d1d12;
+      }
+      .nasib.n0 {
+        background: #3a2a24;
+        color: #fff;
+      }
+      .duel {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 12px;
+      }
+      .pihak {
+        background: var(--panel);
+        border: 1px solid var(--acc);
+        border-radius: 12px;
+        padding: 12px;
+      }
+      .angka {
+        font-size: 2.4rem;
+        font-weight: bold;
+        color: var(--acc);
+      }
+      .angka span {
+        font-size: 1.1rem;
+      }
+      .rahasia {
+        background: #ffe7a3;
+        color: #2d1d12;
+        border: 2px dashed #b8860b;
+        border-radius: 12px;
+        padding: 14px;
+        margin: 12px 0;
+      }
+      .konfeti {
+        position: absolute;
+        top: -12px;
+        width: 7px;
+        height: 12px;
+        opacity: 0;
+        animation: jatuh 2.4s ease-in forwards;
+        pointer-events: none;
+      }
+      @keyframes jatuh {
+        0% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(360px) rotate(540deg);
+        }
+      }
+      @media (max-width: 560px) {
+        .bilik.us {
+          grid-template-columns: repeat(4, 1fr);
+        }
+        .bilik.id .muka {
+          font-size: 0.85rem;
+        }
+      }
+      .row.mulai {
+        margin: 24px 0 16px;
+        justify-content: center;
+      }
+      .mulai button {
+        min-width: min(320px, 100%);
+      }
+      .isi {
+        height: 112px;
+      }
+      .bilik.id .isi {
+        height: 170px;
+      }
+      .tutup,
+      .muka {
+        align-content: center;
+        justify-items: center;
+        gap: 4px;
+      }
+      .tutup svg {
+        width: 80%;
+        max-width: 92px;
+      }
+      .tutup span {
+        font-size: 1.1rem;
+        line-height: 1;
+      }
+      .muka svg {
+        width: 72%;
+        max-width: 80px;
+      }
+      .muka b {
+        text-transform: uppercase;
+        overflow-wrap: anywhere;
+      }
+      .ya .i-tidak,
+      .tidak .i-ya {
+        display: none;
+      }
+      .bilik.us .muka b {
+        font-size: 0.7rem;
+      }
+      .pilih-peran {
+        justify-content: center;
+      }
+      button.peran {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        flex: 1;
+        max-width: 200px;
+        padding: 14px 10px;
+        border-radius: 16px;
+      }
+      button.peran svg {
+        width: 100%;
+        max-width: 120px;
+      }
+      button.peran.on {
+        outline: 4px solid #e8c866;
+        outline-offset: 2px;
+      }
+      .cut {
+        position: fixed;
+        inset: 0;
+        z-index: 99;
+        background: #07070a;
+        color: #f4efe4;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 16px;
+        padding: 20px;
+        text-align: center;
+      }
+      .cut-layar {
+        width: min(640px, 100%);
+        aspect-ratio: 16/9;
+        max-height: 45vh;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        position: relative;
+        background: linear-gradient(hsl(var(--h) 45% 16%), hsl(var(--h) 55% 38%));
+        border-block: 14px solid #000;
+      }
+      .cut-layar::after {
+        content: '';
+        position: absolute;
+        inset: auto 0 0;
+        height: 32%;
+        background: #0d0b10;
+        clip-path: polygon(
+          0 60%,
+          12% 60%,
+          12% 10%,
+          24% 10%,
+          24% 50%,
+          45% 50%,
+          45% 0,
+          56% 0,
+          56% 65%,
+          78% 65%,
+          78% 25%,
+          90% 25%,
+          90% 55%,
+          100% 55%,
+          100% 100%,
+          0 100%
+        );
+      }
+      .cut-layar i {
+        font-style: normal;
+        font-size: 84px;
+        animation: cut-masuk 0.7s ease-out;
+        z-index: 1;
+      }
+      .cut-layar.s1 {
+        filter: saturate(1.6);
+      }
+      .cut-layar.s3,
+      .cut-layar.s4 {
+        filter: brightness(0.85);
+      }
+      .cut-teks {
+        max-width: 560px;
+        min-height: 120px;
+        font-family: Georgia, serif;
+        line-height: 1.5;
+      }
+      .cut-tombol {
+        display: flex;
+        gap: 12px;
+      }
+      @keyframes cut-masuk {
+        from {
+          transform: scale(1.8);
+          opacity: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cut-layar i {
+          animation: none;
+        }
+      }
+      .kantor {
+        max-width: 640px;
+        margin: 14px auto;
+        display: grid;
+        gap: 14px;
+      }
+      .sisi {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .kantor .on {
+        background: var(--acc);
+        color: var(--panel);
+      }
+      .plang {
+        background: var(--wood);
+        color: #fff8ea;
+        padding: 14px 18px;
+        border-radius: 6px;
+        border: 3px double #e8c866;
+        text-align: center;
+      }
+      .plang small {
+        color: #fff8ea;
+      }
+      .plang h2 {
+        font-size: 1.6rem;
+        margin: 2px 0 10px;
+      }
+      .tangga {
+        display: flex;
+        gap: 4px;
+        margin-bottom: 10px;
+      }
+      .tangga i {
+        flex: 1;
+        height: 8px;
+        background: #fff3;
+      }
+      .tangga .lewat {
+        background: #e8c866;
+      }
+      .tangga .kini {
+        background: #fff;
+      }
+      .meter {
+        height: 6px;
+        background: #0004;
+      }
+      .meter i {
+        display: block;
+        height: 100%;
+        background: #e8c866;
+      }
+      .map {
+        position: relative;
+        margin-top: 18px;
+        background: #efd9a7;
+        color: #2d1d12;
+        padding: 20px 18px;
+        border-radius: 0 8px 8px 8px;
+      }
+      .map h3 {
+        font-size: 1.35rem;
+        margin: 4px 0;
+        line-height: 1.25;
+      }
+      .cap {
+        position: absolute;
+        left: 0;
+        bottom: 100%;
+        background: #efd9a7;
+        padding: 3px 14px;
+        border-radius: 8px 8px 0 0;
+        font-weight: bold;
+      }
+      .kantor .ambil {
+        width: 100%;
+        margin-top: 8px;
+        background: #8e2a1e;
+        color: #fff;
+        border-color: #8e2a1e;
+        font-weight: bold;
+      }
+      .arsip summary {
+        cursor: pointer;
+        font-weight: bold;
+      }
+      .arsip button {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        width: 100%;
+        margin-top: 6px;
+        text-align: left;
+      }
+      .arsip b {
+        color: var(--acc);
+        white-space: nowrap;
+      }
+      .aturan {
+        color: var(--mut);
+        font-size: 0.9rem;
+        text-align: center;
+      }
+      .profil {
+        background: var(--panel);
+        border: 1px solid var(--acc);
+        border-radius: 12px;
+        padding: 10px 14px;
+      }
+      .profil .baris {
+        display: flex;
+        gap: 14px;
+        margin-bottom: 6px;
+      }
+      .profil .baris b {
+        margin-right: auto;
+        font-size: 1.15rem;
+      }
+      .profil .meter i {
+        background: var(--acc);
+      }
+      .lencana {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      .lencana div {
+        display: grid;
+        justify-items: center;
+        text-align: center;
+        padding: 8px 4px;
+        border: 1px dashed var(--mut);
+        border-radius: 10px;
+        color: var(--mut);
+        line-height: 1.25;
+      }
+      .lencana svg {
+        width: 30px;
+        height: 30px;
+      }
+      .lencana span {
+        font-size: 1.7rem;
+        filter: grayscale(1);
+        opacity: 0.45;
+      }
+      .lencana .dapat {
+        border: 2px solid var(--acc);
+        background: var(--panel);
+        color: var(--ink);
+      }
+      .lencana .dapat span {
+        filter: none;
+        opacity: 1;
+      }
+      .plang img {
+        width: 100%;
+        border-radius: 4px;
+      }
+      .brief {
+        margin: 8px 0;
+        padding: 8px 12px;
+        background: #fffaf0;
+        border-left: 4px solid #8e2a1e;
+      }
+      .ik {
+        display: inline-flex;
+        vertical-align: -0.2em;
+      }
+      .ik svg {
+        width: 1.1em;
+        height: 1.1em;
+      }
+      .ik.penuh svg {
+        fill: #e8c866;
+        stroke: #86521a;
+      }
+      .ik.kosong {
+        opacity: 0.35;
+      }
+      p,
+      li,
+      .brief {
+        text-align: justify;
+        hyphens: auto;
+      }
+      .plang p {
+        text-align: center;
+      }
+      .aturan {
+        text-align-last: center;
+      }
+      .plang img {
+        height: auto;
+        aspect-ratio: 16 / 9;
+      }
+      .arsip h3 {
+        margin: 0 0 4px;
+        font-size: 1.05rem;
+      }
+      .arsip {
+        max-height: 320px;
+        overflow-y: auto;
+      }
+      .hp-latar {
+        position: fixed;
+        inset: 0;
+        z-index: 99;
+        display: grid;
+        place-items: center;
+        padding: 12px;
+        background: #000b;
+      }
+      .hp {
+        width: min(360px, 100%);
+        height: min(640px, 100%);
+        display: flex;
+        flex-direction: column;
+        background: #e9e3d6;
+        color: #1f1a15;
+        border: 10px solid #16130f;
+        border-radius: 34px;
+        overflow: hidden;
+      }
+      .hp header {
+        flex-wrap: nowrap;
+        padding: 10px 12px;
+        background: #1d5c41;
+        color: #fff;
+        border: 0;
+      }
+      .hp header b {
+        margin-right: auto;
+      }
+      .hp header button {
+        background: none;
+        color: #fff;
+        border-color: #fff8;
+        min-height: 0;
+        padding: 4px 10px;
+      }
+      .hp-isi {
+        flex: 1;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 14px;
+      }
+      .gelembung {
+        align-self: flex-start;
+        max-width: 85%;
+        padding: 8px 12px;
+        background: #fff;
+        border-radius: 4px 14px 14px;
+      }
+      .gelembung.saya {
+        align-self: flex-end;
+        background: #cfe8bd;
+        border-radius: 14px 4px 14px 14px;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .gelembung {
+          animation: masuk 0.2s ease-out;
+        }
+      }
+      @keyframes masuk {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+      }
+      .hp .hp-lanjut {
+        margin: 10px;
+        background: #1d5c41;
+        color: #fff;
+        font-weight: bold;
+      }
+      /* Jarak antarelemen dan kerapian halaman kedua */
+      #app > button,
+      #app .box > button {
+        display: inline-block;
+        margin: 10px 8px 4px 0;
+      }
+      #app .list + button,
+      #app .list + .row,
+      #app .box + .row,
+      #app .row + .box,
+      #app .box + .list,
+      #app .list + .box {
+        margin-top: 14px;
+      }
+      #app .row,
+      #app .list {
+        gap: 10px;
+      }
+      #app h2 {
+        margin: 20px 0 10px;
+      }
+      #app .box + .box {
+        margin-top: 12px;
+      }
+      #app button + small,
+      #app button + p {
+        margin-top: 8px;
+      }
+      #app header {
+        margin-bottom: 14px;
+        padding-bottom: 12px;
+      }
+      #app header + .row > button {
+        flex: 1;
+        min-width: 0;
+      }
+      #app .list:has(> [data-a^='ci:']) {
+        max-height: 46vh;
+        overflow-y: auto;
+        padding: 8px;
+        border: 1px solid var(--acc);
+        border-radius: 10px;
+      }
+      #app .row:has(> [data-a^='cat:']),
+      #app .row:has(> [data-a^='sys:']) {
+        gap: 8px;
+      }
+      #app .row:has(> [data-a^='sys:']) > button {
+        flex: 1;
+      }
+      #app .row.mulai > button {
+        flex: 1;
+        padding: 14px;
+      }
+      @media (max-width: 520px) {
+        #app header h1 {
+          font-size: 1.05rem;
+        }
+        #app header button {
+          padding: 6px 10px;
+          font-size: 0.85rem;
+        }
+      }
+      .suara {
+        transition:
+          opacity 0.3s,
+          transform 0.3s;
+      }
+      .sorot .suara:not(.tegang) {
+        opacity: 0.4;
+      }
+      .suara.tegang {
+        animation: gemetar 0.18s linear infinite;
+        position: relative;
+        z-index: 2;
+      }
+      .tegang .tutup {
+        box-shadow: 0 0 22px 6px #f2c230;
+      }
+      .kilat .isi {
+        animation: kilat 0.7s ease-out;
+      }
+      @keyframes gemetar {
+        0%,
+        100% {
+          transform: scale(1.12) rotate(-2deg);
+        }
+        50% {
+          transform: scale(1.12) rotate(2deg);
+        }
+      }
+      @keyframes kilat {
+        40% {
+          filter: brightness(1.9);
+          scale: 1.2;
+        }
+      }
+      .adegan {
+        display: grid;
+        gap: 8px;
+        margin: 12px 0;
+        text-align: left;
+      }
+      .ucapan {
+        display: flex;
+        gap: 8px;
+        align-items: flex-end;
+        animation: muncul 0.45s both;
+      }
+      .ucapan i {
+        flex: none;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-style: normal;
+        font-weight: bold;
+        background: #2f6f7a;
+        color: #fff;
+        animation: napas 2.2s ease-in-out infinite;
+      }
+      .ucapan p {
+        margin: 0;
+        padding: 8px 12px;
+        border: 1px solid var(--acc);
+        border-radius: 14px 14px 14px 3px;
+      }
+      .ucapan p b {
+        display: block;
+      }
+      .ucapan.lawan {
+        flex-direction: row-reverse;
+      }
+      .ucapan.lawan i {
+        background: #a8231f;
+      }
+      .ucapan.lawan p {
+        border-radius: 14px 14px 3px 14px;
+      }
+      @keyframes muncul {
+        from {
+          opacity: 0;
+          transform: translateY(14px) scale(0.95);
+        }
+      }
+      @keyframes napas {
+        50% {
+          transform: translateY(-4px);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .suara.tegang,
+        .kilat .isi,
+        .ucapan,
+        .ucapan i {
+          animation: none;
+        }
+      }
+      .pasal ul {
+        padding-left: 18px;
+        margin: 4px 0;
+      }
+      .pasal summary {
+        cursor: pointer;
+      }
+      .sumpah {
+        margin: 8px 0 0;
+        animation: muncul 0.4s both;
+      }
+      .menu { position: relative; }
+      .menu summary { list-style: none; cursor: pointer; min-width: 40px; min-height: 40px; display: grid; place-items: center; border: 1px solid var(--acc); border-radius: 8px; background: var(--panel); color: var(--ink); }
+      .menu summary::-webkit-details-marker { display: none; }
+      .menu > div { position: absolute; right: 0; top: calc(100% + 4px); z-index: 20; display: grid; gap: 6px; width: 210px; padding: 8px; background: var(--panel); border: 1px solid var(--acc); border-radius: 10px; }
+      .focus .menu { display: none; }
+      #cari { display: block; box-sizing: border-box; width: 100%; min-height: 44px; margin: 8px 0; font: inherit; }
+      .nav-hal { position: sticky; bottom: 0; z-index: 5; display: flex; gap: 8px; padding: 10px 0 calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--bg); }
+      #app .nav-hal > button { flex: 1; min-height: 48px; margin: 0; }
+    </style>
+  </head>
+  <body>
+    <main id="app"></main>
+    <script src="kasus.js"></script>
+    <script src="ucapan.js"></script>
+    <script src="ruang.js"></script>
+    <script>
+      const KEY = 'sidangDuel1';
+      // [nama, terdakwa, dakwaan, [bukti: nama, pihak 0=penuntut 1=pembela, cacat], [saksi: nama, peran, pihak, topik, motif], twist]
+      // Data perkara dibaca dari kasus.js
+      const KASUS = window.KASUS || [];
+      const susun = (f) => ({ id: KASUS.map((k) => f(k, k.id)), en: KASUS.map((k) => f(k, k.en)) });
+      const B = susun((k, x) => [
+        x.judul,
+        x.terdakwa,
+        x.dakwaan,
+        x.bukti,
+        x.saksi,
+        x.twist,
+        k.kunci,
+        k.sulit,
+      ]);
+      const DB = susun((k, x) => [x.pasal, x.profil, x.kronologi, x.keterangan, x.uraianBukti, x.pembelaan]);
+      const BOOK = { us: B, id: B },
+        DBOOK = { us: DB, id: DB };
+      const KAT = [null, 'populer', 'marvel', 'kocak', 'dongeng', 'berat', 'dc'];
+      const ada = (i) =>
+        !(S.gm == 'duel' && KASUS[i].kunci != null) && (!S.cat || KASUS[i].kategori.includes(KAT[S.cat]));
+      const D = () => DBOOK[S.sys][S.lang][S.ci];
+      // Perlawanan pembela pada perkara sulit
+      const LAWAN = () => [
+        [
+          T(
+            '“Other states used force too. Why judge only us?”',
+            '“Negara lain juga memakai kekerasan. Mengapa hanya kami diadili?”',
+          ),
+          T(
+            'Another state’s wrongs do not excuse the accused’s acts.',
+            'Kesalahan negara lain tidak menghapus perbuatan terdakwa.',
+          ),
+          T('No other state has ever done wrong.', 'Negara lain tidak pernah bersalah.'),
+        ],
+        [
+          T('“There was no such crime when we acted.”', '“Saat itu perbuatan ini belum dianggap kejahatan.”'),
+          T(
+            'Germany signed the 1928 Kellogg–Briand Pact renouncing war as policy.',
+            'Jerman menandatangani Pakta Kellogg-Briand 1928 yang menolak perang sebagai alat kebijakan.',
+          ),
+          T('The court may invent any law it likes.', 'Pengadilan bebas membuat hukum apa saja.'),
+        ],
+        [
+          T(
+            '“Poland attacked first. This was defence.”',
+            '“Polandia menyerang lebih dulu. Ini pembelaan diri.”',
+          ),
+          T(
+            'The Gleiwitz attack was staged, and invasion plans came months earlier.',
+            'Serangan Gleiwitz direkayasa, dan rencana invasi dibuat berbulan-bulan sebelumnya.',
+          ),
+          T('Poland was too weak, so it does not matter.', 'Polandia lemah, jadi tidak penting.'),
+        ],
+      ];
+      function jawab(i) {
+        const ok = i == 1;
+        S.j = S.j.map((j) => clamp(j + (ok ? 3 : -9)));
+        if (ok) S.chalOk++;
+        S.chal = null;
+      }
+      const dossierAsli = () => {
+        const c = C(),
+          d = D(),
+          live = S.screen == 'play';
+        const card = (k, t, sub, body) =>
+          `<div class="card">${folder(k)}<div><b>${t}</b><small>${sub}</small>${body}</div></div>`;
+        const stat = (e, i) =>
+          !live
+            ? ''
+            : ', ' +
+              (S.dead.includes(i)
+                ? T('struck or exposed', 'gugur / cacat terbongkar')
+                : S.used['e' + i]
+                  ? T('admitted', 'sudah diajukan')
+                  : T('not yet offered', 'belum diajukan'));
+        return (
+          `<div class="folder"><h2>${folder('', 40)} ${T('Case file', 'Berkas perkara')}</h2>` +
+          card('scale', T('Charge', 'Dakwaan'), d[0], c[2]) +
+          card('man', c[1], T('Defendant', 'Terdakwa'), `${d[1]}<p><i>${d[5]}</i></p>`) +
+          `<h2>${T('Timeline', 'Kronologi')}</h2><ul class="time">${d[2].map((x) => '<li>' + x + '</li>').join('')}</ul><h2>${T('Witnesses', 'Saksi')}</h2>${c[4].map((w, i) => card('man', w[0], w[1] + ', ' + T('called by ', 'diajukan ') + side(w[2]), d[3][i] + (live ? bar(T('Composure', 'Ketenangan'), S.comp[i]) : ''))).join('')}<h2>${T('Exhibits', 'Alat bukti')}</h2>${c[3].map((e, i) => card(/log|trace|kode|code|laptop|akses|drive|signature/i.test(e[0]) ? 'pc' : /bank|wallet|kas|rekening|slip|invoice/i.test(e[0]) ? 'money' : 'doc', e[0], side(e[1]) + stat(e, i), d[4][i])).join('')}<small>${T('Fictional case for play.', 'Perkara fiktif untuk permainan.')}</small></div>`
+        );
+      };
+      function hud() {
+        if (DUEL()) {
+          const sk = S.skor || [0, 0];
+          return `<div class="box"><b>${T('Duel score', 'Skor duel')}</b><div class="ends">${[0, 1].map((i) => `<span>${namaSisi(i)}<br><b style="font-size:1.8em">${SEGEL() ? '?' : sk[i]}</b></span>`).join('')}</div><small>${SEGEL() ? T('Scores are sealed. The jury cards will tell.', 'Skor disegel. Kartu juri yang akan menjawab.') : T(`Point lands +10, objection sustained +15, objection missed -${MELESET()}.`, `Langkah masuk +10, keberatan diterima +15, keberatan meleset -${MELESET()}.`)}</small></div>`;
+        }
+        const us = S.sys == 'us',
+          names = us
+            ? [T('Jury of 12', 'Juri')]
+            : [T('Presiding', 'Ketua'), T('Member 1', 'Anggota 1'), T('Member 2', 'Anggota 2')];
+        return `<div class="box"><div class="ends"><span>${T('Not Guilty', 'Dibebaskan')}</span><b>${T('Scales of the court', 'Neraca keyakinan')}</b><span>${T('Guilty', 'Bersalah')}</span></div><div class="scale">${names.map((n, i) => `<i style="left:${S.j[i]}%" title="${n} ${S.j[i]}"></i>`).join('')}</div><small>${names.map((n, i) => n + ' ' + S.j[i]).join(', ')}</small><div class="ends">${[0, 1].map((i) => `<span><b>${side(i)}</b><small>${T('credibility', 'kredibilitas')} ${S.cred[i]}, ${T('objections won', 'keberatan tepat')} ${S.ok[i]}</small></span>`).join('')}</div></div>`;
+      }
+      const folder = (k, s = 48) =>
+        `<svg width="${s}" height="${s * 0.85}" viewBox="0 0 48 40" aria-hidden="true"><path d="M2 8q0-4 4-4h12l5 6h19q4 0 4 4v20q0 4-4 4H6q-4 0-4-4z" fill="#d99a0b"/><path d="M2 15h44v19q0 4-4 4H6q-4 0-4-4z" fill="#ffcc33" stroke="#8a6200"/>${k ? `<g transform="translate(13,15) scale(.45)" fill="none" stroke="#4d3500" stroke-width="4">${ICON[k]}</g>` : ''}</svg>`;
+      // Pengenal kalimat lokal: dasar keberatan yang disebut penyanggah
+      const WHY = {
+        us: [
+          /hearsay|told|heard|second ?hand|others said|dengar|kata orang/,
+          /lead|suggest|puts? words|giring|mengarahkan/,
+          /specul|guess|assum|opinion|suppos|spekula|duga|asumsi/,
+          /relevan|unrelated|personal|beside the point|pribadi/,
+          /asked|answered|again|repeat|already|sudah ditanya|diulang/,
+          /custody|foundation|authentic|chain|tamper|metadata|timestamp|clock|asli|rantai|stempel/,
+        ],
+        id: [
+          /relevan|pribadi|pasal|tidak (ber)?kait|di luar (perkara|dakwaan)|relevance|personal|unrelated/,
+          /bap|sah|keabsahan|asli|prosedur|stempel|tanggal|mengarahkan|menjerat|valid|authentic|leading|date/,
+          /konsisten|bertentangan|berbeda|selisih|tidak sesuai|diulang|sudah ditanya|asumsi|menduga|spekula|consisten|contradict|specul/,
+        ],
+      };
+      // Cacat yang terkandung dalam kalimat buatan pemain sendiri
+      const BAD = {
+        us: [
+          [0, /told you|did you hear|what did .* say|others|kata orang|dengar dari/],
+          [1, /(correct|right|isn't it|agree|benar kan|iya kan|bukan)\W*$/],
+          [2, /think|suppose|guess|might|probably|intend|pasti|mungkin|kira-kira|dugaan/],
+          [
+            3,
+            /family|private|personal|married|religion|salary|hobby|pribadi|keluarga|agama|istri|suami|hobi|gaji/,
+          ],
+        ],
+        id: [
+          [0, /pribadi|keluarga|agama|istri|suami|hobi|gaji|family|personal|religion|salary|hobby/],
+          [1, /bap|mengaku saja|setuju saja|bukan\W*$|benar kan|iya kan|just agree|right\W*$|correct\W*$/],
+          [2, /pasti|mungkin|kira-kira|dugaan|dengar dari|kata orang|surely|maybe|guess|heard/],
+        ],
+      };
+      function objectTyped(q) {
+        const t = rapi(q.trim().slice(0, 200));
+        if (!t) return;
+        const hit = WHY[S.sys].map((r, i) => (r.test(t) ? i : -1)).filter((i) => i >= 0);
+        if (!hit.length) {
+          S.draft = esc(q.slice(0, 200));
+          S.note = T(
+            'The court asks for a ground: for example hearsay, guessing, not relevant, already asked, chain of custody.',
+            'Hakim meminta dasar keberatan: misalnya tidak relevan, keabsahan BAP atau tanggal, atau tidak konsisten.',
+          );
+          return;
+        }
+        const o = hit.length < 3 && hit.includes(S.pend.flaw) ? S.pend.flaw : hit[0];
+        S.note = S.draft = '';
+        resolve(o);
+        const quote = ' "' + esc(q.trim().slice(0, 200)) + '"';
+        S.msg += quote;
+        S.log[S.log.length - 1].teks += quote;
+      }
+      function moveTyped(q) {
+        const t = betul(rapi(q.trim().slice(0, 200)));
+        if (!t) return;
+        const c = C(),
+          all = moves(S.s),
+          names = (x) => sebut(t, x),
+          nb = cariBukti(t);
+        let m;
+        const e = all.filter((x) => x.e != null && x.e == nb);
+        // Jangan menebak langkah dari ketikan yang tidak jelas
+        if (
+          !e.length &&
+          !c[4].some((w) => names(w[0])) &&
+          !/tuntut|pledoi|pleidoi|closing|replik|duplik|kesimpulan|motif|kepentingan|saksi|saudara|anda|apa|kapan|bagaimana|kenapa|you|what|when|why/.test(
+            t,
+          )
+        ) {
+          S.draft = esc(q.slice(0, 200));
+          S.note =
+            nb >= 0
+              ? T(
+                  'That exhibit belongs to the other side or is already excluded.',
+                  'Bukti itu milik lawan atau sudah dicoret.',
+                )
+              : T(
+                  'Not clear yet. Name a witness, an exhibit ("exhibit 1"), or ask a question.',
+                  'Belum jelas. Sebut nama saksi, bukti ("bukti 1"), atau ajukan pertanyaan.',
+                );
+          return;
+        }
+        if (e.length) m = e[/uji|sah|periksa|foundation|chain|verif/.test(t) ? 0 : e.length - 1];
+        else if (/tuntut|pledoi|pleidoi|closing|replik|duplik|kesimpulan/.test(t) && all.some((x) => x.z))
+          m = all.find((x) => x.z);
+        else {
+          const named = c[4].findIndex((w) => names(w[0])),
+            i = named >= 0 ? named : Math.min(S.who || 0, 1),
+            bad = BAD[S.sys].find((b) => b[1].test(t) && !(S.sys == 'us' && b[0] == 1 && c[4][i][2] != S.s)),
+            kind = bad
+              ? 'b'
+              : /motif|kepentingan|untung|bayar|bonus|janji|motive|benefit|paid|promise/.test(t)
+                ? 'c'
+                : 'a';
+          m = all.find((x) => x.id == 'q' + i + S.s + kind) || all.find((x) => x.id == 'q' + i + S.s + 'a');
+          m = { ...m, flaw: S.used[m.id] ? m.flaw : bad && kind == 'b' ? bad[0] : -1 };
+        }
+        if (m.z) {
+          const bad = BAD[S.sys].find((b) => b[1].test(t));
+          m = { ...m, flaw: bad ? bad[0] : -1, gain: bad ? 15 : 9 };
+        }
+        S.draft = S.note = '';
+        act({ ...m, text: esc(q.trim().slice(0, 200)) });
+      }
+      const typer = (id, go, ph) =>
+        `<div class="row"><input id="${id}" maxlength="200" value="${String(S.draft || '').replace(/"/g, '&quot;')}" placeholder="${ph}" aria-label="${ph}">${btn(go, T('Submit', 'Ajukan'), 1)}</div>`;
+      function panelLama() {
+        return bantuan() + panelAsli();
+      }
+      function panelAsli() {
+        if (S.chal != null && C()[7]) {
+          const q = LAWAN()[S.chal],
+            o = [1, 2];
+          if (S.chal % 2) o.reverse();
+          return `<h2>${T('The defense strikes back', 'Serangan balik pembela')}</h2><p><b>${q[0]}</b></p><div class="list">${o.map((i) => btn('jw:' + i, q[i])).join('')}</div>`;
+        }
+        const c = C(),
+          m = S.pend,
+          w = m && m.w != null ? m.w : null,
+          t = S.tab || 'act';
+        let h = `<div class="tabs">${[
+          ['act', T('Turn', 'Giliran')],
+          ['ask', T('Ask', 'Tanya')],
+          ['file', T('File', 'Berkas')],
+          ['log', T('Record', 'Risalah')],
+        ]
+          .map((x) => btn('tab:' + x[0], x[1], t == x[0]))
+          .join('')}</div>`;
+        if (t == 'file') return h + notes(ROLE(S.s)) + dossier();
+        if (t == 'ask')
+          return (
+            h +
+            (S.phase == 'act' && human(S.s)
+              ? chat()
+              : `<div class="box">${T('Questions open on your turn.', 'Tanya jawab terbuka saat giliran Anda.')}</div>`)
+          );
+        if (t == 'log')
+          return (
+            h +
+            (S.log.length
+              ? [...S.log]
+                  .reverse()
+                  .map(
+                    (l) =>
+                      `<div class="card">${svg(l.bobot < 0 ? 'money' : 'scale')}<div><small>${T('Round', 'Ronde')} ${l.ronde}, ${T('weight', 'bobot')} ${l.bobot}</small>${l.teks}</div></div>`,
+                  )
+                  .join('')
+              : `<div class="box">${T('Nothing on the record yet.', 'Risalah masih kosong.')}</div>`)
+          );
+        if (S.phase == 'act') {
+          if (human(S.s))
+            return (
+              h +
+              `<h2>${side(S.s)}</h2>${typer('mv', 'mv', T('Type your question or argument', 'Ketik pertanyaan atau argumen Anda'))}${S.note ? `<div class="box" role="alert">${S.note}</div>` : ''}<small>${T('Name a witness or an exhibit. Careless wording can draw an objection.', 'Sebut nama saksi atau alat bukti. Kalimat yang ceroboh bisa disanggah.')}</small><details><summary>${T('Or pick a prepared move', 'Atau pilih langkah siap pakai')}</summary><div class="list">${moves(
+                S.s,
+              )
+                .map((x, i) =>
+                  btn(
+                    'm:' + i,
+                    `<b>${x.title}</b><small>${x.text}${S.diff < 2 && x.flaw >= 0 ? ' (' + T('risk: ', 'rawan: ') + OBJ()[x.flaw] + ')' : ''}</small>`,
+                  ),
+                )
+                .join('')}</div></details>`
+            );
+          return (
+            h +
+            `<div class="box">${side(S.s)} (AI) ${T('is preparing.', 'sedang menyiapkan langkah.')}</div>${btn('ai', T('Hear the opposing side', 'Dengarkan pihak lawan'), 1)}`
+          );
+        }
+        if (S.phase == 'obj')
+          return (
+            h +
+            `<h2>${side(1 - S.s)}: ${T('object now?', 'ajukan keberatan?')}</h2>${typer('ob', 'obj', T('Type your objection', 'Ketik sanggahan Anda'))}${S.note ? `<div class="box" role="alert">${S.note}</div>` : ''}<div class="row">${btn('o:-1', T('No objection', 'Tidak keberatan'))}</div><details><summary>${T('Or pick a ground', 'Atau pilih dasar keberatan')}</summary><div class="row">${OBJ()
+              .map((o, i) => btn('o:' + i, o))
+              .join('')}</div></details>`
+          );
+        return h + btn('next', T('Continue', 'Lanjutkan'), 1);
+      }
+      const RNAME = () => [
+        T('Very easy', 'Sangat mudah'),
+        T('Easy', 'Mudah'),
+        'Normal',
+        T('Hard', 'Sulit'),
+        T('Impossible', 'Mustahil'),
+      ];
+      const RINFO = () => [
+        T(
+          'Court bought for you. Every step shown. 3 preparations.',
+          'Pengadilan disuap untukmu. Tiap langkah dituntun. 3 persiapan.',
+        ),
+        T(
+          'Court leans your way. Risks flagged. 3 preparations.',
+          'Hakim memihakmu. Risiko ditandai. 3 persiapan.',
+        ),
+        T('Fair trial. No help. 2 preparations.', 'Sidang adil. Tanpa bantuan. 2 persiapan.'),
+        T(
+          'Court leans against you. Scales hidden. 2 preparations.',
+          'Hakim memihak lawan. Neraca disembunyikan. 2 persiapan.',
+        ),
+        T(
+          'Court bought by the enemy. Flawless opponent. 1 preparation.',
+          'Pengadilan dibeli lawan. Lawan tanpa cela. 1 persiapan.',
+        ),
+      ];
+      // acc: ketepatan keberatan AI, fp: keberatan AI meleset, suap: pergeseran awal, sempat: kesempatan persiapan
+      const LEVEL = [
+        { acc: 0.2, fp: 0.25, pen: 3, sp: 0, noise: 16, suap: 18, sempat: 3 },
+        { acc: 0.35, fp: 0.2, pen: 5, sp: 2, noise: 12, suap: 8, sempat: 3 },
+        { acc: 0.6, fp: 0.1, pen: 9, sp: 5, noise: 7, suap: 0, sempat: 2 },
+        { acc: 0.85, fp: 0.03, pen: 14, sp: 9, noise: 3, suap: -6, sempat: 2 },
+        { acc: 1, fp: 0, pen: 20, sp: 12, noise: 0, suap: -14, sempat: 1 },
+      ];
+      // Kurva 10 level (mode cerita): lawan makin teliti, hukuman makin berat, saksi makin tahan tekanan
+      const KURVA = (lv = S.lv || 0) => {
+        const f = lv / 9,
+          antara = (a, b) => a + (b - a) * f;
+        return {
+          acc: antara(0.3, 0.9),
+          fp: antara(0.22, 0.03),
+          pen: Math.round(antara(4, 15)),
+          sp: antara(1, 9),
+          noise: antara(14, 3),
+          suap: Math.round(antara(10, -6)),
+          sempat: lv < 5 ? 3 : 2,
+          tanya: Math.round(antara(30, 14)),
+          tekan: antara(1.25, 0.8),
+          bintang: antara(2.3, 3.1),
+        };
+      };
+      // Dua kali gagal pada perkara yang sama: kurva turun dua tingkat
+      // Aturan kustom untuk Latihan dan Duel. 'auto' mengikuti tingkat kesulitan
+      const ATUR = () => (S.gm == 'cerita' ? {} : S.set || {});
+      const RONDE = () => ATUR().ronde || 6;
+      const LV = () => {
+        const d = LVdasar(),
+          a = ATUR();
+        return { ...d, pen: a.pen ?? d.pen, sempat: a.sempat || d.sempat };
+      };
+      const panelAtur = () => {
+        const a = S.set || {};
+        const baris = (k, judul, opsi) =>
+          `<p><b>${judul}</b></p><div class="row">${opsi.map(([v, l]) => btn('st_' + k + ':' + v, l, String(a[k] ?? 'auto') == v)).join('')}</div>`;
+        return (
+          `<h2>${T('Custom rules', 'Aturan sendiri')}</h2><div class="box">` +
+          baris('ronde', T('Rounds', 'Jumlah ronde'), [
+            ['4', '4'],
+            ['auto', '6'],
+          ]) +
+          baris('sempat', T('Preparation chances', 'Kesempatan persiapan'), [
+            ['0', T('Skip preparation', 'Tanpa persiapan')],
+            ['1', '1'],
+            ['auto', T('Default', 'Bawaan')],
+            ['3', '3'],
+          ]) +
+          baris('pen', T('Mistake penalty', 'Hukuman kesalahan'), [
+            ['3', T('Light', 'Ringan')],
+            ['auto', T('Default', 'Bawaan')],
+            ['18', T('Heavy', 'Berat')],
+          ]) +
+          (S.gm == 'duel' ? '</div>' : '') +
+          (S.gm == 'duel'
+            ? ''
+            : baris('neraca', T('Scales of the court', 'Neraca keyakinan'), [
+                ['auto', T('Default', 'Bawaan')],
+                ['0', T('Hidden', 'Disembunyikan')],
+              ]) + '</div>')
+        );
+      };
+      const LVdasar = () =>
+        S.gm == 'cerita'
+          ? KURVA(
+              Math.max(
+                0,
+                (S.lv || 0) -
+                  ((S.gagal || {})[S.ci] >= 2 ? 2 : 0) -
+                  (KASUS[S.ci].spesial !== undefined ? 2 : 0),
+              ),
+            )
+          : LEVEL[S.diff] || LEVEL[2];
+      const INFO = () =>
+        [
+          T(
+            'The jury is bribed in your favour. You are told exactly what to do.',
+            'Juri/hakim sudah disuap untuk Anda. Setiap langkah diberi tahu.',
+          ),
+          T(
+            'The jury leans your way. Risks and openings are flagged.',
+            'Juri/hakim condong ke Anda. Risiko dan celah ditandai.',
+          ),
+          T('A fair court. No help.', 'Sidang adil. Tanpa bantuan.'),
+          T(
+            'The court leans against you. The scales are hidden.',
+            'Hakim condong ke lawan. Neraca disembunyikan.',
+          ),
+          T(
+            'The other side bought the court. Hidden scales, lower credibility, one preparation choice per stage, a flawless opponent.',
+            'Lawan sudah membeli pengadilan. Neraca tersembunyi, kredibilitas rendah, satu kesempatan per babak, lawan tanpa cela.',
+          ),
+        ][S.diff];
+      function bantuanAsli() {
+        if (S.diff > 1 || (S.tab || 'act') != 'act') return '';
+        const easy = S.diff == 0;
+        let t = '',
+          b = '';
+        if (S.chal != null && C()[7]) {
+          if (!easy) return '';
+          t = T('Choose: ', 'Pilih: ') + LAWAN()[S.chal][1];
+        } else if (S.phase == 'act' && human(S.s)) {
+          const l = dasarMoves(S.s),
+            v = (x) => x.gain - (x.flaw >= 0 ? 10 : 0) - (x.raw ? 8 : 0),
+            i = l.reduce((a, x, k) => (v(x) > v(l[a]) ? k : a), 0);
+          if (easy) {
+            t = T('Best move: ', 'Langkah terbaik: ') + l[i].title + '. ' + l[i].text;
+            b = btn('m:' + i, T('Do it', 'Jalankan'), 1);
+          } else
+            t = T(
+              'Name a witness or exhibit. Steer clear of options marked risky.',
+              'Sebut saksi atau bukti. Hindari pilihan yang ditandai rawan.',
+            );
+        } else if (S.phase == 'obj' && human(1 - S.s)) {
+          const f = S.pend.flaw;
+          if (easy) {
+            t =
+              f >= 0
+                ? T('Object: ', 'Ajukan keberatan: ') + OBJ()[f]
+                : T('Do not object.', 'Jangan ajukan keberatan.');
+            b = btn('o:' + (f >= 0 ? f : -1), T('Do it', 'Jalankan'), 1);
+          } else
+            t =
+              f >= 0
+                ? T('There is an opening here.', 'Ada celah untuk keberatan.')
+                : T('This looks clean.', 'Langkah ini tampak bersih.');
+        }
+        return t ? `<div class="box"><b>${T('Help', 'Bantuan')}</b><p>${t}</p>${b}</div>` : '';
+      }
+      // Karier: 1 kantor = 1 level, 3 kasus per level. Sisi: 1 pengacara, 0 jaksa
+      const URUT = [
+        0, 1, 2, 3, 33, 14, 15, 18, 11, 4, 26, 19, 27, 28, 5, 13, 17, 16, 22, 21, 20, 23, 24, 25, 29, 30, 32,
+        31, 8, 9, 10, 12, 7, 6,
+      ];
+
+      const sisi = () => (S.sisi === 0 ? 0 : 1);
+      const karier = (s) => {
+        S.karier = S.karier || { 0: {}, 1: { ...(S.bintang || {}) } };
+        return S.karier[s];
+      };
+      const levels = (s) => {
+        const semua = KANTOR[s].map((nama, i) => ({
+          nama,
+          kasus: SKALA[i].split(',').map((x) => +x.split('/')[x.includes('/') ? s : 0]),
+        }));
+        // Perkara spesial penutup tiap level: beda tiap jalur, wajib bintang 4
+        KASUS.forEach((x, k) => {
+          if (x.spesial === s) semua[x.tingkat].kasus.push(k);
+        });
+        semua.forEach((l, i) => (l.no = i));
+        return semua;
+      };
+      const spesial = (ci) => KASUS[ci].spesial !== undefined;
+      const biasa = (l) => l.kasus.filter((ci) => !spesial(ci));
+      const total = (l, s) => biasa(l).reduce((a, ci) => a + (karier(s)[ci] || 0), 0);
+      const syarat = (l) => Math.ceil(biasa(l).length * KURVA(l.no).bintang);
+      const lulus = (l, s) =>
+        l.kasus.every((ci) => karier(s)[ci] !== undefined) &&
+        total(l, s) >= syarat(l) &&
+        l.kasus.every((ci) => !spesial(ci) || karier(s)[ci] >= 4);
+      // Level aktif dan satu kasus yang sedang masuk
+      const posisi = (s) => {
+        const semua = levels(s),
+          n = semua.findIndex((l) => !lulus(l, s));
+        return {
+          semua,
+          n,
+          masuk: n < 0 ? undefined : semua[n].kasus.find((ci) => karier(s)[ci] === undefined),
+        };
+      };
+      const IKON = {
+        bintang: '<path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.8 6.4 20l1.3-6.2L3 9.5l6.3-.7z"/>',
+        map: '<path d="M3 6h6l2 2h10v11H3z"/>',
+        toga: '<path d="M12 4v16M7 20h10M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z"/>',
+        tuntut: '<path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5"/>',
+        tangga: '<path d="M4 20h4v-5h4v-5h4V5h4"/>',
+        kilat: '<path d="M13 2L5 14h6l-1 8 9-13h-6z"/>',
+        atasan: '<path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c1-5 15-5 16 0"/>',
+        info: '<path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v6M12 7.5v.1"/>',
+        kunci: '<path d="M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4"/>',
+      };
+      const ik = (n, kelas = '') => `<span class="ik ${kelas}">${ico(IKON[n])}</span>`;
+      const bintangTeks = (n) =>
+        [0, 1, 2, 3, 4].map((i) => ik('bintang', i < n ? 'penuh' : 'kosong')).join('');
+      let SNAP = null;
+      function bantuan() {
+        if (S.gm != 'latih' || (S.tab || 'act') != 'act') return bantuanAsli();
+        const t =
+          S.phase == 'act'
+            ? T(
+                'Attack: pick a move tied to a witness or exhibit. Check for defects first.',
+                'Menyerang: pilih langkah yang bertumpu pada saksi atau bukti. Cek cacatnya dulu.',
+              )
+            : S.phase == 'obj'
+              ? T(
+                  'Objecting: object only if you can name the flaw. A miss costs you.',
+                  'Keberatan: ajukan hanya jika Anda bisa menyebut cacatnya. Meleset ada hukumannya.',
+                )
+              : T(
+                  'Read the ruling, then continue or retry this step.',
+                  'Baca putusannya, lalu lanjut atau ulangi langkah ini.',
+                );
+        return (
+          `<div class="box"><b>${T('Lesson', 'Pelajaran')}</b><p>${t}</p>${SNAP ? btn('undo', T('Retry last step', 'Ulangi langkah tadi')) : ''}</div>` +
+          bantuanAsli()
+        );
+      }
+      const API = () =>
+        ico('<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 3-6 1 1 1 2 1 3 2-1 3-4 2-8z"/>');
+      // Gamifikasi: XP, pangkat, dan lencana dihitung dari progres
+      const PANGKAT = [
+        ['Magang', 'Intern'],
+        ['Associate', 'Associate'],
+        ['Senior', 'Senior'],
+        ['Partner', 'Partner'],
+        ['Legenda', 'Legend'],
+      ];
+      const statPemain = () => {
+        const a = Object.values(karier(0)),
+          b = Object.values(karier(1)),
+          v = a.concat(b),
+          xp = v.reduce((t, n) => t + 50 + n * 60, 0),
+          r = Math.min(4, Math.floor(xp / 1500));
+        const lencana = [
+          [
+            ico('<path d="M3 6h6l2 2h10v11H3z"/>'),
+            T('Debut', 'Debut'),
+            T('Finish 1 case', 'Selesaikan 1 perkara'),
+            v.length > 0,
+          ],
+          [
+            GAVEL,
+            T('First win', 'Palu pertama'),
+            T('Win 1 case', 'Menangkan 1 perkara'),
+            v.some((n) => n > 0),
+          ],
+          [
+            ico(
+              '<path d="M12 3l2.7 5.8 6.3.7-4.700 4.3 1.3 6.200L12 16.800 6.400 20l1.300-6.200L3 9.500l6.300-.7z"/>',
+            ),
+            T('Flawless', 'Sempurna'),
+            T('Get 5 stars', 'Raih 5 bintang'),
+            v.includes(5),
+          ],
+          [API(), T('On fire', 'Membara'), T('Win 3 in a row', 'Menang 3 beruntun'), (S.maks || 0) >= 3],
+          [
+            ico('<path d="M12 4v16M7 20h10M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z"/>'),
+            T('Both robes', 'Dua toga'),
+            T('Play both sides', 'Mainkan dua jalur'),
+            a.length > 0 && b.length > 0,
+          ],
+          [
+            ico('<path d="M3 9l9-6 9 6zM5 11v7M10 11v7M14 11v7M19 11v7M3 21h18"/>'),
+            T('Promoted', 'Naik jabatan'),
+            T('Clear level 1', 'Tuntaskan level 1'),
+            [0, 1].some((s) => lulus(levels(s)[0], s)),
+          ],
+        ];
+        return { xp, r, lencana };
+      };
+      function adegan(ci, s) {
+        const c = BOOK[S.sys][S.lang][ci],
+          kawan = c[4].find((w) => w[2] == s),
+          lawan = c[4].find((w) => w[2] != s),
+          lalu = Object.values(karier(s)).pop();
+        const baris = [
+          kawan && [
+            kawan[0],
+            T(
+              `I'll tell the court what I know about ${kawan[3]}. Please, don't let them twist it.`,
+              `Saya akan ceritakan yang saya tahu soal ${kawan[3]}. Tolong, jangan biarkan mereka memelintirnya.`,
+            ),
+          ],
+          lawan && [
+            lawan[0],
+            T(`Ask me about ${lawan[3]} if you dare.`, `Silakan tanya saya soal ${lawan[3]}, kalau berani.`),
+            'lawan',
+          ],
+          [
+            T('Court reporter', 'Wartawan'),
+            lalu === undefined
+              ? T(
+                  'A new face in court! Any comment before your first case?',
+                  'Wajah baru di pengadilan! Ada komentar sebelum sidang perdana?',
+                )
+              : lalu >= 4
+                ? T(
+                    'Your last trial is all over town. Can you do it again?',
+                    'Sidang terakhir Anda jadi buah bibir. Bisa diulang?',
+                  )
+                : T(
+                    'People doubt you after the last trial. Ready to prove them wrong?',
+                    'Orang meragukan Anda sejak sidang terakhir. Siap membantahnya?',
+                  ),
+          ],
+        ].filter(Boolean);
+        return `<div class="adegan">${baris.map(([nama, teks, k = ''], i) => `<div class="ucapan ${k}" style="animation-delay:${0.5 + i * 1.3}s"><i>${esc(nama.charAt(0))}</i><p><b>${esc(nama)}</b>${teks}</p></div>`).join('')}</div>`;
+      }
+      function cerita() {
+        const s = sisi(),
+          { semua, n, masuk } = posisi(s),
+          i = n < 0 ? semua.length - 1 : n,
+          l = semua[i],
+          nama = (x) => T(x.nama[1], x.nama[0]),
+          selesai = semua.flatMap((x) => x.kasus).filter((ci) => karier(s)[ci] !== undefined);
+        let map;
+        const ulang = l.kasus.find((ci) => spesial(ci) && karier(s)[ci] !== undefined && karier(s)[ci] < 4),
+          wajib = (ci) =>
+            spesial(ci)
+              ? `<p><b>★★★★ ${T('Special case: 4 stars required', 'Perkara spesial: wajib bintang 4')}</b></p>`
+              : '';
+        if (masuk !== undefined) {
+          const k = KASUS[masuk][S.lang];
+          map = `<article class="map"><span class="cap">${ik('map')} ${T('New case', 'Perkara masuk')}</span><h3>${k.judul}</h3>${wajib(masuk)}<blockquote class="brief"><b>${ik('atasan')} ${ATASAN[i][0]}</b> ${T(ATASAN[i][2], ATASAN[i][1])} ${s ? T('Today you defend.', 'Hari ini Anda membela.') : T('Today you prosecute.', 'Hari ini Anda menuntut.')}</blockquote>${adegan(masuk, s)}<p><b>${k.terdakwa}</b>: ${k.dakwaan}</p><button class="ambil" data-a="bab:${masuk}">${ik(s ? 'toga' : 'tuntut')} ${s ? T('Defend this case', 'Bela perkara ini') : T('Prosecute this case', 'Tuntut perkara ini')}</button></article>`;
+        } else
+          map = `<article class="map"><h3>${n < 0 ? T('Career complete', 'Karier tamat') : T('Not enough stars yet', 'Bintang belum cukup')}</h3><p>${n < 0 ? T('You reached the top. Old cases stay open below.', 'Anda sudah di puncak. Perkara lama tetap bisa diulang di bawah.') : T('Replay a case below to earn more stars.', 'Ulangi perkara di arsip untuk menambah bintang.')}</p>${ulang === undefined ? '' : wajib(ulang) + `<button class="ambil" data-a="bab:${ulang}">${KASUS[ulang][S.lang].judul}</button>`}</article>`;
+        const p = statPemain();
+        return `<div class="kantor">
+          <section class="profil"><div class="baris"><b>${T(PANGKAT[p.r][1], PANGKAT[p.r][0])}</b><span>${API()} ${S.runtun || 0}</span><span>${ik('kilat')} ${p.xp} XP</span></div><div class="meter"><i style="width:${p.r == 4 ? 100 : (p.xp % 1500) / 15}%"></i></div><small>${p.r == 4 ? T('Top rank', 'Pangkat tertinggi') : 1500 - (p.xp % 1500) + ' XP ' + T('to ', 'lagi menuju ') + T(PANGKAT[p.r + 1][1], PANGKAT[p.r + 1][0])}</small></section>
+          <div class="sisi"><button data-a="sisi:1" class="${s ? 'on' : ''}">${ik('toga')} ${T('Defence lawyer', 'Pengacara')}</button><button data-a="sisi:0" class="${s ? '' : 'on'}">${ik('tuntut')} ${T('Prosecutor', 'Jaksa')}</button></div>
+          <section class="plang"><img src="level${i + 1}.webp" width="960" height="540" decoding="async" alt="${nama(l)}" onerror="this.remove()"><small>${ik('tangga')} Level ${i + 1} / ${semua.length}</small><h2>${nama(l)}</h2>
+            <div class="tangga">${semua.map((x, j) => `<i class="${lulus(x, s) ? 'lewat' : j == i ? 'kini' : ''}" title="${nama(x)}"></i>`).join('')}</div>
+            <div class="meter"><i style="width:${Math.min(100, (total(l, s) / syarat(l)) * 100)}%"></i></div>
+            <p>${total(l, s)} / ${syarat(l)} ${ik('bintang', 'penuh')} ${T('to move up', 'untuk naik level')}</p>
+            <p><small>${T('Difficulty', 'Kesulitan')} ${i + 1}/10 · ${T('penalty', 'hukuman')} ${KURVA(i).pen} · ${T('questions', 'jatah tanya')} ${KURVA(i).tanya} · ${T('opponent accuracy', 'ketelitian lawan')} ${Math.round(KURVA(i).acc * 100)}%</small></p></section>
+          ${map}
+          <section class="lencana">${p.lencana.map(([ik, n, syr, ok]) => `<div class="${ok ? 'dapat' : ''}"><span>${ik}</span><b>${n}</b><small>${syr}</small></div>`).join('')}</section>
+          <section class="arsip"><h3>${ik('map')} ${T('Case archive', 'Arsip perkara')} (${selesai.length})</h3>${selesai.length ? selesai.map((ci) => `<button data-a="bab:${ci}"><span>${KASUS[ci][S.lang].judul}</span><b>${bintangTeks(karier(s)[ci])}</b></button>`).join('') : `<p>${T('Finished cases appear here.', 'Perkara yang sudah dimainkan muncul di sini.')}</p>`}</section>
+          <p class="aturan">${ik('info')} ${T('5 stars: win, 1st and 2nd sustained objection, credibility 80+, credibility 100. Losing costs nothing.', '5 bintang: menang, keberatan diterima ke-1 dan ke-2, kredibilitas 80+, kredibilitas 100. Kalah tidak dihukum.')}</p>
+        </div>`;
+      }
+      // persiapan dibagi per halaman: perkara, peran, lalu kesulitan
+      function bagiHalaman(isi) {
+        const akhir = isi.indexOf('<div class="row mulai">'),
+          tepi = [0, isi.indexOf('<h2>3. '), isi.indexOf('<h2>4. ')].filter((x) => x >= 0),
+          badan = isi.slice(0, akhir);
+        const hal = tepi.map((a, n) => badan.slice(a, tepi[n + 1] ?? badan.length));
+        const i = Math.min(S.hal || 0, hal.length - 1),
+          ujung = i == hal.length - 1;
+        S.hal = i;
+        return `${hal[i]}<div class="nav-hal">${i ? btn('hal:' + (i - 1), T('Back', 'Kembali')) : ''}${ujung ? btn('start', T('Open court', 'Buka persidangan'), 1) : btn('hal:' + (i + 1), T('Next', 'Lanjut') + ` (${i + 1}/${hal.length})`, 1)}</div>`;
+      }
+      function hiasMode(h) {
+        const cut = h.indexOf('</header>') + 9;
+        if (S.screen == 'setup') {
+          const tab = `<div class="row">${[
+            ['latih', T('Training', 'Latihan')],
+            ['cerita', T('Story', 'Cerita')],
+            ['duel', T('2 players', '2 Pemain')],
+          ]
+            .map(([v, l]) => btn('gm:' + v, l, S.gm == v))
+            .join('')}</div>`;
+          let isi = h.slice(cut);
+          if (S.gm == 'cerita') isi = cerita();
+          else if (S.gm == 'duel') {
+            // Duel: selalu 2 pemain di pengadilan yang adil
+            isi = isi.replace(/<button[^>]*data-a="mode:[12]"[^>]*>[\s\S]*?<\/button>/g, '');
+            const a = isi.indexOf('<h2>4. '),
+              b = isi.indexOf('<div class="row mulai">');
+            if (a >= 0) isi = isi.slice(0, a) + isi.slice(b);
+          } else if (S.gm == 'latih') {
+            // Latihan selalu 1 pemain: tombol pilihan pemain dibuang
+            isi = isi.replace(/<button[^>]*data-a="mode:[12]"[^>]*>[\s\S]*?<\/button>/g, '');
+          }
+          if (S.gm != 'cerita')
+            isi = isi.replace('<div class="row mulai">', panelAtur() + '<div class="row mulai">');
+          if (S.gm != 'cerita') isi = bagiHalaman(isi);
+          return h.slice(0, cut) + tab + isi;
+        }
+        if (S.screen != 'end' || S.gm != 'cerita') return h;
+        const s = S.role,
+          hp = hasilPemain() || [0],
+          dapat = hp[0] == 1 ? 1 + (S.ok[s] > 0) + (S.ok[s] > 1) + (S.cred[s] >= 80) + (S.cred[s] >= 100) : 0;
+        const lama = karier(s)[S.ci],
+          xpBaru = (lama === undefined ? 50 : 0) + Math.max(0, dapat - (lama || 0)) * 60;
+        if (!S.dicatat) {
+          S.dicatat = 1;
+          S.xpDapat = xpBaru;
+          S.runtun = dapat ? (S.runtun || 0) + 1 : 0;
+          S.maks = Math.max(S.maks || 0, S.runtun);
+          S.gagal = S.gagal || {};
+          S.gagal[S.ci] = dapat ? 0 : (S.gagal[S.ci] || 0) + 1;
+        }
+        karier(s)[S.ci] = Math.max(lama || 0, dapat);
+        const { masuk } = posisi(s);
+        const isi =
+          btn('bab:' + S.ci, T('Retry this case', 'Ulangi perkara ini')) +
+          (masuk !== undefined
+            ? btn('bab:' + masuk, T('Take the next case', 'Terima perkara berikutnya'), 1)
+            : btn('menu', T('Back to the office', 'Kembali ke kantor'), 1));
+        return h.replace(
+          '<div class="hasil">',
+          `<div class="hasil"><p><b>${bintangTeks(dapat)}</b> +${S.xpDapat || 0} XP · ${API()} ${S.runtun || 0}</p><div class="row">${isi}</div>`,
+        );
+      }
+
+      const WARNA = ['#6b5a3a', '#b3262f', '#2f6f7a', '#7a4f8a', '#33415c', '#2f7a4a'];
+      function cameo(add, rx) {
+        [
+          [12.8, 2.6],
+          [12.8, 4.6],
+          [13, 9.4],
+        ].forEach(([x, y], n) => {
+          const nama = (KASUS[S.ci].cameo || CAMEO[S.ci] || CAMEO[11])[n];
+          add(x + y, () => {
+            person(x, y, WARNA[(S.ci + n * 2) % WARNA.length], '#e0b48a', {
+              hh: 0.3 + n * 0.2,
+              pant: '#1f2736',
+            });
+            const bicara = rx !== null && n == S.r % 3,
+              [id, en] = CELETUK[(S.r + n) % 3];
+            if (bicara) tag(T(en, id), x, y, n == 1 ? 45 : 35, bicara);
+          });
+        });
+      }
+      let S,
+        arm = 0,
+        AC;
+      const fresh = (o = {}) =>
+        Object.assign(
+          { sys: 'id', lang: 'id', mode: 1, role: 1, diff: 1, ci: 0, screen: 'setup', mute: 0 },
+          o,
+        );
+      try {
+        S = JSON.parse(localStorage.getItem(KEY)) || fresh();
+      } catch (e) {
+        S = fresh();
+      }
+      S.lang = S.lang || (S.sys == 'us' ? 'en' : 'id');
+      if (S.ci >= KASUS.length) S = fresh();
+      if (S.screen == 'play' && S.mode == 2 && S.phase == 'act') S.screen = 'pass';
+      const save = () => {
+        try {
+          localStorage.setItem(KEY, JSON.stringify(S));
+        } catch (e) {}
+      };
+      const T = (a, b) => (S.lang == 'en' ? a : b),
+        Y = (a, b) => (S.sys == 'us' ? a : b);
+      const C = () => BOOK[S.sys][S.lang][S.ci];
+      const DEF = { us: ['L', 'Harvey Specter'], id: ['L', 'Harvey Specter'] };
+
+      SIFAT[2].who.push('Joker');
+
+      const UCAP = window.UCAPAN || {};
+      const baru = Object.keys(UCAP).filter((n) => !Object.values(GRUP).flat().includes(n));
+      if (baru.length) GRUP['Tambahan'] = baru;
+      const ucap = (i) => {
+        const u = (UCAP[nm(1 - S.role)] || {}).ucapan,
+          l = S.lang == 'en' ? 1 : 0,
+          q = sifat().q[i % 2] || SIFAT[1].q[i % 2];
+        const x = u && u.length && u[i % u.length];
+        return x ? x[l] || x[0] : q[l];
+      };
+
+      const sifat = () =>
+        SIFAT.find((x) => x.n[0] == (UCAP[nm(1 - S.role)] || {}).sifat) ||
+        SIFAT.find((x) => x.who.includes(nm(1 - S.role))) ||
+        SIFAT[1];
+      // tanda kutip diubah jadi “ ” supaya aman di atribut HTML dan tetap tampil di kanvas
+      const bersih = (v) =>
+        String(v || '').replace(/[<>]/g, '').replace(/(^|[\s(])"/g, '$1“').replace(/"/g, '”');
+      const profil = () => {
+        if (S.mode != 1) return '';
+        const f = sifat(),
+          i = S.lang == 'en' ? 1 : 0;
+        return `<div class="box"><b>${nm(1 - S.role)}: ${f.n[i]}</b><p>${f.d[i]}</p><p><i>“${ucap(0)}”</i></p></div>`;
+      };
+      const roster = (i) =>
+        `<label>${title(i)}<select id="r${i}" style="display:block;width:100%;min-height:44px;font:inherit"><option value="">${nm(i)}</option>${Object.entries(
+          GRUP,
+        )
+          .map(
+            ([g, a]) => `<optgroup label="${g}">${a.map((x) => `<option>${x}</option>`).join('')}</optgroup>`,
+          )
+          .join('')}</select></label>`;
+      const nm = (i) =>
+        S.mode == 1
+          ? i == S.role
+            ? S.me || T('You', 'Anda')
+            : S.foe || (S.sys == 'us' ? 'Harvey Specter' : 'L')
+          : (S.pl && S.pl[i]) || T('Player ', 'Pemain ') + (i + 1);
+      const title = (i) => (i ? T('Attorney', 'Pengacara') : T('Prosecutor', 'Jaksa'));
+      const side = (i) => title(i) + ' ' + nm(i);
+      const OBJ = () =>
+        Y(
+          T(
+            [
+              'Hearsay',
+              'Leading',
+              'Speculation',
+              'Relevance',
+              'Asked & Answered',
+              'Chain of Custody / Foundation',
+            ],
+            [
+              'Kesaksian dari orang lain',
+              'Pertanyaan menggiring',
+              'Spekulasi',
+              'Tidak relevan',
+              'Sudah ditanya dan dijawab',
+              'Keaslian / rantai bukti',
+            ],
+          ),
+          T(
+            ['Relevance to the charge', 'Validity of statement / evidence', 'Consistency of evidence'],
+            ['Relevansi pasal', 'Keabsahan BAP / bukti', 'Konsistensi alat bukti'],
+          ),
+        );
+      const rnd = () => (S.seed = (S.seed * 16807) % 2147483647) / 2147483647;
+      const clamp = (n) => Math.max(0, Math.min(100, Math.round(n)));
+      const human = (s) => S.mode == 2 || s == S.role;
+      function beep(f, d = 0.12, type = 'square', at = 0) {
+        if (S.mute) return;
+        try {
+          AC = AC || new AudioContext();
+          const o = AC.createOscillator(),
+            g = AC.createGain(),
+            t = AC.currentTime + at;
+          o.type = type;
+          o.frequency.value = f;
+          g.gain.setValueAtTime(0.12, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + d);
+          o.connect(g).connect(AC.destination);
+          o.start(t);
+          o.stop(t + d);
+        } catch (e) {}
+      }
+      const gavel = () => {
+        if (typeof EV != 'undefined' && EV.cur && EV.cur.e.id == 'palu') {
+          beep(1900, 0.06, 'sine');
+          beep(2100, 0.08, 'sine', 0.12);
+          return;
+        }
+        beep(140, 0.1);
+        beep(110, 0.16, 'square', 0.15);
+      };
+      function start() {
+        S.intrik = null; // jadwal intrik baru tiap persidangan
+        Object.assign(S, {
+          screen: S.mode == 2 ? 'pass' : 'play',
+          phase: 'act',
+          r: 1,
+          s: (S.mulai = 0),
+          seri: [0, 0],
+          fk: [{}, {}],
+          fkT: 0,
+          msgF: '',
+          panggil: null,
+          saksiT: 0,
+          j: [50, 50, 50],
+          cred: [100, 100],
+          comp: [100, 100],
+          used: {},
+          card: [0, 0],
+          closed: {},
+          dead: [],
+          log: [],
+          pts: [0, 0],
+          skor: [0, 0],
+          ok: [0, 0],
+          exposed: 0,
+          pend: null,
+          msg: '',
+          tampil: 0,
+          seed: 1 + (Date.now() % 99991),
+          off: Math.floor(Math.random() * 8),
+          tab: 'act',
+          chat: [[], []],
+          ingat: {},
+          nanya: 0,
+          who: 0,
+        });
+        gavel();
+      }
+      // Pra-sidang bertahap: 1 wawancara, 2 bukti, 3 diskusi internal
+      const ROLE = (s) => (S.mode == 1 ? S.role : s);
+      function advice(me) {
+        const c = C(),
+          r = (n) => Math.floor(Math.random() * n),
+          e = r(c[3].length),
+          w = r(c[4].length),
+          e2 = (e + 1 + r(c[3].length - 1)) % c[3].length,
+          W = c[4][w],
+          E = c[3][e],
+          F = c[3][e2];
+        return [
+          {
+            who: T('Nora, paralegal', 'Dimas, paralegal'),
+            say: T(
+              `Build our attack on “${E[0]}”. I think it is defective.`,
+              `Jadikan “${E[0]}” sasaran serangan. Menurut saya itu cacat.`,
+            ),
+            why: E[2]
+              ? T(
+                  'I compared the dates and records line by line. Something does not match.',
+                  'Saya cocokkan tanggal dan catatannya baris per baris. Ada yang tidak sinkron.',
+                )
+              : T(
+                  'Evidence like this is usually sloppy. I have not checked it myself.',
+                  'Bukti semacam ini biasanya berantakan. Belum saya cek sendiri.',
+                ),
+            ok: !!E[2],
+          },
+          {
+            who: T('Frank, investigator', 'Wira, investigator'),
+            say: T(`Go hard at ${W[0]} in court.`, `Hajar ${W[0]} di sidang.`),
+            why: T(
+              `This witness is ${W[2] == me ? 'on our list, but I do not trust anyone' : 'called by the other side and has something to protect'}.`,
+              W[2] == me
+                ? 'Memang saksi kita, tapi saya tidak percaya siapa pun.'
+                : 'Dia saksi lawan dan kelihatannya melindungi sesuatu.',
+            ),
+            ok: W[2] != me,
+          },
+          {
+            who: T('Your junior', 'Asisten junior'),
+            say: T(`“${F[0]}” is solid. Leave it alone.`, `“${F[0]}” aman. Tidak usah diutak-atik.`),
+            why: F[2]
+              ? T(
+                  'It has an official stamp, so I did not look further.',
+                  'Ada cap resminya, jadi tidak saya periksa lebih jauh.',
+                )
+              : T(
+                  'I traced where it came from and found no gap.',
+                  'Saya telusuri asal-usulnya dan tidak ada celah.',
+                ),
+            ok: !F[2],
+          },
+        ];
+      }
+      function prepStart(i) {
+        if (!i) S.prep = [0, 1].map(() => null);
+        S.ps = ROLE(i || 0);
+        S.prep[S.ps] = {
+          st: -1,
+          left: 0,
+          done: {},
+          notes: [],
+          bonus: 0,
+          dirty: null,
+          adv: advice(S.ps),
+          ans: {},
+          asked: {},
+          sel: null,
+        };
+        S.screen = S.mode == 2 ? 'preppass' : 'prep';
+      }
+      function prepDo(k) {
+        const c = C(),
+          me = S.ps,
+          P = S.prep[me],
+          i = +k[1];
+        if (k == 'x') {
+          if (P.st == 0) P.lewat = P.left;
+          P.st++;
+          P.left = LV().sempat + (P.st ? 0 : 1);
+          return;
+        }
+        if (k[0] == 's') {
+          P.sel = k[3] == 'c' ? 'c' : +k[3];
+          return;
+        }
+        if (k[0] == 'd') {
+          if (P.dirty === null) {
+            P.dirty = i;
+            P.bonus += i ? 6 : 1;
+          }
+          return;
+        }
+        if (k[0] == 'q') {
+          P.asked[i] = 1;
+          return;
+        }
+        if (k[0] == 'y' || k[0] == 'n') {
+          if (i in P.ans) return;
+          const yes = k[0] == 'y',
+            ok = P.adv[i].ok;
+          P.ans[i] = yes;
+          P.bonus += yes ? (ok ? 3 : -4) : ok ? 0 : 2;
+          return;
+        }
+        if (P.left < 1) return;
+        let note,
+          key = k;
+        if (k[0] == 'i') {
+          const t = k[1],
+            w = P.sel;
+          if (w === null) return;
+          key = t + w;
+          if (P.done[key]) return;
+          if (w == 'c') {
+            const d = D();
+            note =
+              c[1] +
+              ': ' +
+              (t == 'q'
+                ? `“${d[5]}”`
+                : t == 's'
+                  ? T('“Please do not walk in unprepared.”', '“Tolong jangan masuk sidang tanpa persiapan.”')
+                  : T('goes silent and asks for counsel.', 'memilih diam dan meminta didampingi.'));
+            P.bonus += t == 'p' ? -1 : 1;
+          } else {
+            const W = c[4][w],
+              own = W[2] == me;
+            if (t == 'q') note = `${W[0]}: “${D()[3][w]}”`;
+            else {
+              if (P.done['w' + w + 's']) return;
+              P.done['w' + w + 's'] = 1;
+              if ((t == 's') == own) {
+                note = `${W[0]} ${own ? T('opens up. Weak spot: ', 'mulai terbuka. Titik lemahnya: ') : T('slips. Motive: ', 'keceplosan. Motifnya: ')}${W[4]}`;
+                P.done['k' + w] = 1;
+                P.bonus += 3;
+              } else {
+                note = `${W[0]} ${T('shuts down and will not talk again.', 'menutup diri dan tidak mau bicara lagi.')}`;
+                P.bonus -= 2;
+              }
+            }
+          }
+        } else {
+          if (P.done[k]) return;
+          const e = c[3][i];
+          note = e[2] ? `${e[0]}: ${T('FLAW.', 'CACAT.')} ${e[2]}` : `${e[0]}: ${T('solid.', 'kuat.')}`;
+          P.done['e' + i] = 1;
+          if (e[2]) {
+            P.done['f' + i] = 1;
+            P.bonus += 2;
+          }
+        }
+        P.done[key] = 1;
+        P.left--;
+        P.notes.push(note);
+      }
+      const ready = (P) => bar(T('Readiness', 'Kesiapan'), clamp(30 + P.bonus * 4));
+      function prepViewAsli() {
+        const c = C(),
+          me = S.ps;
+        if (!S.prep || !S.prep[me] || !S.prep[me].adv || S.prep[me].sel === undefined) prepStart(0);
+        const P = S.prep[me];
+        if (S.screen == 'preppass')
+          return `<div class="curtain">${GAVEL}<h2>${T('Private preparation', 'Persiapan rahasia')}: ${side(me)}</h2>${btn('propen', T('Only I am looking', 'Hanya saya yang melihat'), 1)}</div>`;
+        if (P.st < 0) {
+          const boss = me
+            ? Y(
+                T('Jessica, managing partner', 'Jessica, pimpinan firma'),
+                T('Ms. Ratna, firm leader', 'Ibu Ratna, pimpinan firma'),
+              )
+            : Y(
+                T('District Attorney Moore', 'Jaksa Wilayah Moore'),
+                T('Chief Prosecutor Surya', 'Kepala Kejaksaan, Pak Surya'),
+              );
+          const lv = S.gm == 'cerita' ? levels(sisi()).findIndex((l) => l.kasus.includes(S.ci)) : -1;
+          return `<h2>${T('Briefing from your superior', 'Arahan atasan')}</h2><div class="box"><b>${lv < 0 ? boss : ATASAN[lv][0]}</b><p>“${nm(me)}, ${me ? T('you are defending', 'Anda membela') : T('you are prosecuting', 'Anda menuntut')} ${c[1]}.”</p><p>${c[2]}</p><ul>${D()[2]
+            .map((x) => `<li>${x}</li>`)
+            .join(
+              '',
+            )}</ul><p>${T('Witnesses', 'Saksi')}: ${c[4].map((w) => `${w[0]} (${w[1]})`).join(', ')}.<br>${T('Exhibits', 'Bukti')}: ${c[3].map((e) => e[0]).join('; ')}.</p><p>“${T('Across the aisle is', 'Lawan Anda')} ${nm(1 - me)}. ${c[7] ? T('The archives are burning. Unchecked exhibits will hurt you, and you must answer the counterattacks.', 'Arsip sedang dibakar. Bukti yang tidak diperiksa akan merugikan Anda, dan serangan balik harus dijawab.') : T('Do not walk in blind.', 'Jangan masuk sidang dengan tangan kosong.')}”</p></div>${profil()}${btn('pr:x', T('I will take the case', 'Saya ambil perkara ini'), 1)}`;
+        }
+        const head = `<div class="row"><b>1. ${T('Interviews', 'Wawancara')}${P.st == 0 ? ' ◀' : ''}</b><b>2. ${T('Evidence and team discussion', 'Telaah bukti dan diskusi tim')}${P.st == 1 ? ' ◀' : ''}</b><b>3. ${T('Trial', 'Sidang')}</b></div><div class="box"><b>${side(me)}</b>, ${c[1]}. ${ready(P)}<p>${T('Choices left', 'Sisa kesempatan')}: <b>${P.left}</b></p></div>`;
+        if (P.st == 0) {
+          const w = P.sel,
+            list = [
+              ...(c[7] ? [] : [['c', c[1], T('Defendant', 'Terdakwa')]]),
+              ...c[4].map((x, i) => [
+                i,
+                x[0],
+                x[1] +
+                  ', ' +
+                  (x[2] == me ? T('your witness', 'saksi Anda') : T('their witness', 'saksi lawan')),
+              ]),
+            ];
+          const act = (t, l, sm) => {
+            const hit = S.diff == 0 && w != 'c' && w !== null && t != 'q' && (t == 's') == (c[4][w][2] == me),
+              used = P.done[t + w] || (t != 'q' && w != 'c' && P.done['w' + w + 's']);
+            return btn('pr:i' + t, (hit ? '✔ ' : '') + l + `<small>${sm}</small>`, 0, used || P.left < 1);
+          };
+          return (
+            head +
+            `<h2>${T('Who do you want to see?', 'Mau menemui siapa?')}</h2><div class="list">${list.map((x) => btn('pr:sel' + x[0], x[1] + `<small>${x[2]}</small>`, w === x[0])).join('')}</div>${w === null ? '' : `<h2>${T('What do you do?', 'Apa tindakan Anda?')}</h2><div class="list">${act('q', T('Ask', 'Tanyakan'), T('Safe: hear their account.', 'Aman: dengar keterangannya.'))}${act('s', T('Persuade', 'Bujuk'), T('Gentle. May open them up.', 'Lembut. Bisa membuat terbuka.'))}${act('p', T('Press', 'Tekan'), T('Hard. May make them slip.', 'Keras. Bisa membuat keceplosan.'))}</div>`}${notes(me)}${btn('pr:x', T('Continue to evidence', 'Lanjut ke bukti'), 1)}${P.left > 0 ? `<p><small>${T(`You still have ${P.left} choice(s). Skipping them loses them and weakens your case.`, `Masih ada ${P.left} kesempatan. Kalau lanjut sekarang, sisanya hangus dan posisimu melemah.`)}</small></p>` : ''}`
+          );
+        }
+        const open = P.left > 0 || Object.keys(P.ans).length < 3 || P.dirty === null;
+        return (
+          head +
+          `<h2>${T('Examine evidence', 'Telaah bukti')}</h2><div class="list">${c[3].map((e, i) => btn('pr:e' + i, (S.diff == 0 && e[2] ? '✔ ' : '') + e[0], !!P.done['e' + i], P.done['e' + i] || P.left < 1)).join('')}</div><h2>${T('Team discussion', 'Diskusi tim')}</h2><p>${T('Your team may be wrong.', 'Tim Anda bisa salah.')}</p>${P.adv.map((a, i) => `<div class="box"><b>${a.who}</b><p>“${a.say}” ${S.diff == 0 ? (a.ok ? '✔' : '✘') : ''}</p>${P.asked[i] ? `<p class="me">${T('What is that based on?', 'Apa dasarnya?')}</p><p>“${a.why}”</p>` : ''}<div class="row">${P.asked[i] ? '' : btn('pr:q' + i, T('What is that based on?', 'Apa dasarnya?'))}${btn('pr:y' + i, T('Follow it', 'Ikuti'), P.ans[i] === true, i in P.ans)}${btn('pr:n' + i, T('Reject it', 'Tolak'), P.ans[i] === false, i in P.ans)}</div></div>`).join('')}<div class="box">${T('An unknown sender offers an unlawfully obtained document that helps you.', 'Pengirim tak dikenal menawarkan dokumen hasil curian yang menguntungkan Anda.')}<div class="row">${btn('pr:d0', T('Refuse it', 'Tolak dokumen'), P.dirty === 0, P.dirty !== null)}${btn('pr:d1', T('Use it', 'Pakai dokumen'), P.dirty === 1, P.dirty !== null)}</div></div>${notes(me)}${btn('prgo', T('Go to court', 'Masuk ruang sidang'), 1)}${open ? `<p><small>${T('You may enter now, but every unused choice and unanswered suggestion weakens your case.', 'Boleh masuk sekarang, tetapi tiap kesempatan yang tidak dipakai dan saran yang tidak dijawab melemahkan posisimu.')}</small></p>` : ''}`
+        );
+      }
+      function notes(me) {
+        const n = S.prep && S.prep[me] && S.prep[me].notes;
+        return n && n.length
+          ? `<h2>${T('Your notebook', 'Buku catatan')}</h2><ul>${n.map((x) => `<li>${x}</li>`).join('')}</ul>`
+          : '';
+      }
+      function recap(me) {
+        const P = S.prep && S.prep[me],
+          c = C();
+        if (!P || !P.adv) return '';
+        const miss = [
+          ...c[3].map((e, i) => (e[2] && !P.done['f' + i] ? `${e[0]}: ${e[2]}` : 0)),
+          ...c[4].map((w, i) => (P.done['k' + i] ? 0 : `${w[0]}: ${w[4]}`)),
+        ].filter((x) => x);
+        return `<div class="box"><h2>${T('Your preparation', 'Persiapan Anda')}: ${side(me)}</h2><p><b>${T('What you missed', 'Yang Anda lewatkan')}</b></p><ul>${miss.map((x) => `<li>${x}</li>`).join('') || `<li>${T('Nothing.', 'Tidak ada.')}</li>`}</ul><p><b>${T('Team advice', 'Saran tim')}</b></p><ul>${P.adv.map((a, i) => `<li>${a.who}: ${a.ok ? T('was right', 'benar') : T('was wrong', 'salah')}, ${P.ans[i] ? T('you followed it', 'Anda ikuti') : T('you rejected it', 'Anda tolak')}</li>`).join('')}</ul></div>`;
+      }
+      function prepGo() {
+        if (S.mode == 2 && S.ps == 0) {
+          prepStart(1);
+          return;
+        }
+        start();
+        S.chal = null;
+        S.chalOk = 0;
+        if (S.mode == 1) {
+          const d = S.role ? -1 : 1;
+          S.j = S.j.map((j) => clamp(j + d * LV().suap));
+          if (S.diff == 4) S.cred[S.role] = 80;
+        }
+        [0, 1].forEach((i) => {
+          const P = S.prep[i];
+          if (!P) return;
+          // Persiapan yang dilewati: neraca awal bergeser ke lawan
+          const lalai = (P.lewat || 0) + P.left + Math.max(0, 3 - Object.keys(P.ans).length);
+          P.bonus -= lalai * 2;
+          S.j = S.j.map((j) => clamp(j + (i ? -1 : 1) * P.bonus));
+          if (P.dirty) S.cred[i] -= 15;
+          if (DUEL()) S.skor[i] += P.bonus;
+        });
+      }
+      const NILAI = (m) => (m.gain <= 4 ? 4 : m.gain <= 8 ? 8 : m.gain <= 10 ? 10 : 14);
+      const UNGGUL = () => {
+        const [x, y] = S.skor || [0, 0];
+        return x == y ? -1 : x > y ? 0 : 1;
+      };
+
+      // jumlah pasal per pihak: 2 di level awal, 3 di menengah, 4 di atas
+      const JMLPASAL = () => {
+        const lv =
+          S.gm == 'cerita'
+            ? Math.max(
+                0,
+                levels(S.role).findIndex((l) => l.kasus.includes(S.ci)),
+              )
+            : (S.diff || 0) * 2;
+        return Math.min(lv >= 7 ? 4 : lv >= 3 ? 3 : 2, Math.max(2, RONDE() - 1));
+      };
+      const PS = (s, i) => {
+        const r = PASAL[S.sys][s][i];
+        return S.lang == 'en' ? [r[0], ...EN[S.sys][s][i]] : r;
+      };
+      const KUNCI = (s) => [0, 3, 1, 4].slice(0, JMLPASAL()).map((x) => (x + (s ? S.ci * 5 + 3 : S.ci)) % 6);
+      const HASIL = (s) => (typeof S.fk[s] == 'object' ? S.fk[s] : (S.fk[s] = {}));
+      const SISA = (s) => KUNCI(s).find((i) => HASIL(s)[i] === undefined);
+      const TERBUKTI = (s) => KUNCI(s).filter((i) => HASIL(s)[i] == 1);
+      const PERADILAN = () => {
+        if (S.sys == 'us')
+          return T(
+            'US trial court (sentencing factors follow the federal guidelines, simplified)',
+            'Pengadilan Amerika (faktor hukuman mengikuti pedoman federal, disederhanakan)',
+          );
+        const p = String((KASUS[S.ci].id || {}).pasal || '');
+        return JML() == 5
+          ? T('Human Rights Court, 5 judges', 'Pengadilan HAM, 5 hakim')
+          : /\b(korupsi|anggaran)\b/i.test(p)
+            ? T('Anti-corruption Court (Tipikor)', 'Pengadilan Tipikor')
+            : T('District Court', 'Pengadilan Negeri');
+      };
+
+      const pasalDakwa = () => {
+        const k = KASUS[S.ci].id || {},
+          t = (k.pasal + ' ' + k.dakwaan).toLowerCase(),
+          d = DAKWA.find((x) => x[0].test(t)),
+          us = S.sys == 'us';
+        if (!d || !d[us ? 3 : 1])
+          return T(
+            'No matching article is shown for this story charge.',
+            'Tidak ada pasal padanan yang ditampilkan untuk dakwaan cerita ini.',
+          );
+        return us
+          ? `${d[3]} (${d[4]}). ${T('Federal law applies only where there is federal jurisdiction; most such cases are tried under state law.', 'Hukum federal hanya berlaku jika ada yurisdiksi federal; umumnya perkara begini memakai hukum negara bagian.')}`
+          : `${d[1]} (${d[2]})`;
+      };
+      const pasalBox =
+        () => `<details class="box pasal" open><summary><b>📘 ${T('Team briefing: law made simple', 'Briefing tim: hukum versi awam')}</b></summary>
+        <p>${PERADILAN()}. ${T('Charge', 'Dakwaan')}: ${esc(String((KASUS[S.ci][S.lang] || {}).dakwaan || ''))}</p>
+        <p><b>${T('Charging article', 'Pasal dakwaan')}:</b> ${pasalDakwa()}</p>
+        ${[0, 1]
+          .map(
+            (s) =>
+              `<p><b>${s ? T('Mitigating (defence uses these)', 'Meringankan (dipakai pengacara)') : T('Aggravating (prosecutor uses these)', 'Memberatkan (dipakai jaksa)')}</b></p><ul>${[0, 1, 2, 3, 4, 5].map((i) => `<li><b>${PS(s, i)[0]}</b>: ${PS(s, i)[1]}</li>`).join('')}</ul><p>🔎 ${T('Investigator’s notes', 'Catatan penyidik')} (${JMLPASAL()}):</p><ol>${KUNCI(
+                s,
+              )
+                .map((i) => `<li><i>${PS(s, i)[2]}</i></li>`)
+                .join('')}</ol>`,
+          )
+          .join('')}
+        <p><small>${T('How to play: call a person to the stand, ask, and object to unfair questions. From round 2, match one note per turn to the right article. A correct article strengthens your side toward winning; a wrong one helps your opponent.', 'Cara main: panggil orang ke kursi saksi, ajukan pertanyaan, dan keberatan jika tidak adil. Mulai ronde 2, cocokkan satu catatan per giliran dengan pasal yang tepat. Pasal yang tepat memperkuat peluang menang Anda; yang salah menguntungkan lawan.')}</small></p></details>`;
+      function efek(s, ok) {
+        if (DUEL()) S.skor[ok ? s : 1 - s] += ok ? 8 : 5;
+        else shift(ok ? s : 1 - s, ok ? 4 : 2);
+        if (!ok) S.cred[s] = clamp(S.cred[s] - 10);
+        const n = PS(s, SISA(s));
+        HASIL(s)[SISA(s)] = ok ? 1 : -1;
+        const teks = ok
+          ? T(
+              `${side(s)}: ${n[0]} proven, this side grows stronger.`,
+              `${side(s)}: ${n[0]} terbukti, pihak ini menguat.`,
+            )
+          : T(
+              `${side(s)}: wrong article, the other side gains.`,
+              `${side(s)}: pasal tidak cocok, lawan diuntungkan.`,
+            );
+        S.log.push({ ronde: S.r, pihak: side(s), teks, bobot: ok ? (DUEL() ? 8 : 4) : 0 });
+        return teks;
+      }
+      function ajukan(i) {
+        const s = S.s,
+          k = SISA(s);
+        if (k === undefined || S.fkT || S.r < 2 || S.phase != 'act') return;
+        S.fkT = 1;
+        S.msgF = efek(s, i == k);
+        if (DUEL() && SEGEL()) S.msgF = T('Article filed and sealed.', 'Pasal diajukan dan disegel.');
+      }
+      function hukuman(v) {
+        if (v != T('Guilty', 'Bersalah') && v != T('Convicted', 'Divonis Bersalah')) return '';
+        const jml = [0, 1].map((s) => TERBUKTI(s).length),
+          ada = jml.map((x) => x > 0);
+        const hasil =
+          jml[0] > jml[1]
+            ? T('Sentence: heavier', 'Hukuman: diperberat')
+            : jml[1] > jml[0]
+              ? T('Sentence: lighter', 'Hukuman: diperingan')
+              : ada[0]
+                ? T('Sentence: factors balance out', 'Hukuman: pemberat dan peringan seimbang')
+                : T('Sentence: standard', 'Hukuman: standar');
+        return `<p><b>${hasil}</b>${[0, 1]
+          .map((s) =>
+            TERBUKTI(s)
+              .map((i) => `<br><small>${PS(s, i)[0]}: ${PS(s, i)[1]}</small>`)
+              .join(''),
+          )
+          .join('')}</p>`;
+      }
+      const prepView = () => {
+        const isi = prepViewAsli();
+        if (S.screen == 'preppass') return isi;
+        return S.hukum
+          ? pasalBox() + `<div class="nav-hal">${btn('hukum:0', T('Back to preparation', 'Kembali ke persiapan'), 1)}</div>`
+          : `<div class="row">${btn('hukum:1', T('📘 Read the law briefing', '📘 Baca briefing hukum'))}</div>` + isi;
+      };
+      const dossier = () => dossierAsli() + pasalBox();
+      // kursi saksi
+      function panel() {
+        const dasar = panelLama();
+        if (S.phase != 'act' || !human(S.s)) return dasar;
+        const c = C(),
+          s = S.s,
+          us = S.sys == 'us',
+          bolehT = !us || s == 1 || S.saksiT,
+          tombol = [...c[4].map((w, i) => [i, w[0]]), ['t', T('Defendant', 'Terdakwa') + ': ' + c[1]]]
+            .map(
+              ([v, n]) =>
+                `<button data-a="call:${v}" class="${String(S.panggil) == String(v) ? 'on' : ''}" ${v == 't' && !bolehT ? 'disabled' : ''}>${esc(n)}</button>`,
+            )
+            .join('');
+        const orang = S.panggil == null ? '' : S.panggil == 't' ? c[1] : c[4][S.panggil][0];
+        let out = `<div class="box mimbar"><b>🪑 ${T('Call to the stand', 'Panggil ke kursi saksi')}</b><div class="row">${tombol}</div>${!bolehT ? `<small>${T('The defendant may stay silent (Fifth Amendment). You can cross-examine only if the defence calls them.', 'Terdakwa berhak diam (Amandemen Kelima). Jaksa baru bisa menguji jika pembela memanggilnya.')}</small>` : ''}
+          <p class="sumpah">${orang ? `<b>${esc(orang)}</b> ${S.panggil == 't' && !us ? T('takes the seat to be examined (a defendant is not sworn).', 'duduk untuk diperiksa (terdakwa tidak disumpah).') : T('takes the oath: “I will tell the truth.”', 'disumpah: “Saya akan menerangkan yang sebenarnya.”')}` : T('Call someone to unlock questions.', 'Panggil seseorang untuk membuka pertanyaan.')}</p></div>`;
+        const k = SISA(s);
+        if (S.msgF) out += `<p>${S.msgF}</p>`;
+        if (S.r >= 2 && !S.fkT && k !== undefined)
+          out += `<div class="box"><b>⚖ ${s ? T('Plead a mitigating article', 'Ajukan pasal peringan') : T('Plead an aggravating article', 'Ajukan pasal pemberat')} (${Object.keys(HASIL(s)).length + 1}/${JMLPASAL()})</b><p><small>🔎 ${PS(s, k)[2]}</small></p><div class="row">${[
+            0, 1, 2, 3, 4, 5,
+          ]
+            .filter((i) => HASIL(s)[i] != 1)
+            .map((i) => `<button data-a="fk:${i}">${PS(s, i)[0]}</button>`)
+            .join('')}</div></div>`;
+        return out + dasar;
+      }
+      function moves(s) {
+        let d = dasarMoves(s);
+        if (human(s)) {
+          const p = S.panggil;
+          d = d.filter((m) => !m.id.startsWith('q') || (p != null && p != 't' && m.w == p));
+          if (p == 't') {
+            const rendah = (k, q, g, f) =>
+              d.unshift({
+                id: k + s,
+                t: 1,
+                title: T('Defendant', 'Terdakwa') + ': ' + C()[1],
+                text: q,
+                gain: S.used[k + s] ? 2 : g,
+                flaw: f,
+              });
+            rendah(
+              'tb',
+              T('Just admit it: you did it, correct?', 'Mengaku saja, Saudara pelakunya, benar kan?'),
+              13,
+              1,
+            );
+            rendah(
+              'ta',
+              T('Tell the court your version of events.', 'Jelaskan kejadian menurut versi Saudara.'),
+              8,
+              -1,
+            );
+          }
+        }
+        return DUEL() ? d.map((m) => ({ ...m, title: m.title + ' (+' + NILAI(m) + ')' })) : d;
+      }
+      function dasarMoves(s) {
+        const l = movesSiap(s);
+        if (!C()[7] || s != 0) return l;
+        const d = (S.prep && S.prep[0] && S.prep[0].done) || {};
+        return l.map((m) =>
+          m.e != null && C()[3][m.e][1] == 0 && !d['e' + m.e]
+            ? { ...m, title: '⚠ ' + m.title, gain: Math.round(m.gain / 2), raw: 1 }
+            : m.w != null && d['w' + m.w + 's'] && !d['k' + m.w]
+              ? { ...m, title: '⚠ ' + m.title, gain: Math.round(m.gain / 2) }
+              : m,
+        );
+      }
+      function movesSiap(s) {
+        const P = (S.mode == 2 || s == S.role) && S.prep && S.prep[s];
+        return baseMoves(s).map((m) =>
+          P &&
+          P.done &&
+          (m.e != null
+            ? P.done['f' + m.e] && m.flaw < 0
+            : m.kill != null
+              ? P.done['f' + m.kill]
+              : P.done['k' + m.w])
+            ? { ...m, title: '★ ' + m.title, gain: m.gain + 4 }
+            : m,
+        );
+      }
+      function baseMoves(s) {
+        const c = C(),
+          m = [],
+          n = OBJ().length;
+        c[4].forEach((w, i) => {
+          const direct = w[2] == s,
+            t = w[3],
+            base = 'q' + i + s;
+          const kind = direct ? T('Direct', 'Pemeriksaan') : T('Cross', 'Pemeriksaan silang');
+          const add = (k, q, g, f) => {
+            const rep = S.used[base + k] || 0;
+            m.push({
+              id: base + k,
+              title: kind + ': ' + w[0],
+              text: q,
+              gain: rep ? 2 : g,
+              flaw: rep ? Y(4, 2) : f,
+              w: i,
+            });
+          };
+          add(
+            'a',
+            T(`What did you personally observe about ${t}?`, `Apa yang Saudara lihat sendiri tentang ${t}?`),
+            6,
+            -1,
+          );
+          let f = (i * 2 + s + S.r + S.ci) % (n == 6 ? 4 : 3);
+          if (n == 6 && !direct && f == 1) f = 2;
+          const Q = Y(
+            T(
+              [
+                `What did others tell you about ${t}?`,
+                `So you would agree ${t} happened exactly as we claim, correct?`,
+                `What do you suppose others intended regarding ${t}?`,
+                `Tell the jury about your personal life around ${t}.`,
+              ],
+              [
+                `Apa kata orang lain kepada Saudara tentang ${t}?`,
+                `Jadi Saudara setuju ${t} terjadi persis seperti kata kami, benar kan?`,
+                `Menurut dugaan Saudara, apa niat orang lain soal ${t}?`,
+                `Ceritakan kehidupan pribadi Saudara saat ${t} terjadi.`,
+              ],
+            ),
+            T(
+              [
+                `What was your personal life like during ${t}?`,
+                `No need to reread your statement on ${t}, you simply agree, right?`,
+                `Surely ${t} went our way, whatever other evidence says?`,
+              ],
+              [
+                `Bagaimana kehidupan pribadi Saudara saat ${t} terjadi?`,
+                `BAP Saudara soal ${t} tidak perlu dibaca ulang, Saudara setuju saja, bukan?`,
+                `Bukankah ${t} pasti sesuai versi kami, walau bukti lain berkata beda?`,
+              ],
+            ),
+          );
+          add('b', Q[f], 11, f);
+          if (!direct)
+            add(
+              'c',
+              T(
+                `Is there a reason you want this court to believe your account of ${t}?`,
+                `Apakah Saudara punya kepentingan dalam keterangan tentang ${t}?`,
+              ),
+              S.comp[i] <= 60 ? 13 : 3,
+              -1,
+            );
+        });
+        c[3].forEach((e, i) => {
+          if (e[1] != s || S.dead.includes(i) || S.used['e' + i]) return;
+          const ex = T('Exhibit', 'Alat bukti') + ' ' + (i + 1) + ': ' + e[0];
+          m.push({
+            id: 'e' + i,
+            title: ex,
+            text: T('Lay foundation, then offer it.', 'Hadirkan dengan uji keabsahan lebih dulu.'),
+            gain: e[2] ? 5 : 8,
+            flaw: e[2] ? Y(5, 1) : -1,
+            e: i,
+          });
+          m.push({
+            id: 'e' + i,
+            title: ex,
+            text: T('Offer it at once for impact.', 'Langsung konfrontasikan demi efek kejut.'),
+            gain: 13,
+            flaw: Y(5, 1),
+            e: i,
+          });
+        });
+        if (!S.card[s]) {
+          if (s == 0)
+            m.push({
+              id: 'card',
+              title: T('Secret card: expose motive', 'Kartu rahasia: bongkar motif'),
+              text: c[4][1][0] + '. ' + c[4][1][4],
+              gain: 11,
+              flaw: -1,
+              w: 1,
+              card: 1,
+              hit: 35,
+            });
+          else {
+            const i = c[3].findIndex((e) => e[2]);
+            m.push({
+              id: 'card',
+              title: T('Secret card: expose the defect', 'Kartu rahasia: bongkar cacat bukti'),
+              text: c[3][i][0] + '. ' + c[3][i][2],
+              gain: 12,
+              flaw: -1,
+              card: 1,
+              kill: i,
+            });
+          }
+        }
+        if (S.r >= 5 && !S.closed[s + '-' + S.r]) {
+          const nm = Y(
+            T('Closing argument', 'Argumen penutup'),
+            S.r == 5
+              ? s
+                ? T('Defense plea', 'Pleidoi')
+                : T('Sentencing demand', 'Tuntutan')
+              : s
+                ? T('Rejoinder', 'Duplik')
+                : S.sys == 'us'
+                  ? T('Rebuttal', 'Bantahan penutup')
+                  : T('Reply', 'Replik'),
+          );
+          if (S.sys != 'us' || (S.r == 5 ? true : s == 0 && S.closed['1-5'])) {
+            m.push({
+              id: 'z',
+              title: nm,
+              text: T('Walk through the evidence.', 'Rangkai fakta persidangan dan alat bukti.'),
+              gain: 9,
+              flaw: -1,
+              z: 1,
+            });
+            m.push({
+              id: 'z',
+              title: nm,
+              text: T(
+                'Appeal to emotion and guess at motives.',
+                'Sentuh emosi majelis dan duga niat pihak lawan.',
+              ),
+              gain: 15,
+              flaw: Y(2, 0),
+              z: 1,
+            });
+          }
+        }
+        return m;
+      }
+      function act(m) {
+        if (m.raw) S.cred[S.s] = clamp(S.cred[S.s] - 15);
+        S.tab = 'act';
+        S.pend = m;
+        S.phase = 'obj';
+        beep(660, 0.2, 'sine');
+        if (!human(1 - S.s)) {
+          const acc = Math.min(1, Math.max(0, LV().acc + sifat().acc)),
+            fp = LV().fp;
+          resolve(m.flaw >= 0 ? (rnd() < acc ? m.flaw : -1) : !m.card && rnd() < fp ? 0 : -1);
+        }
+      }
+      // Duel: pemenang ditentukan skor; total dan angka disegel di paruh kedua
+      const DUEL = () => S.gm == 'duel' && S.mode == 2;
+      const SEGEL = () => S.r > RONDE() / 2;
+      const MELESET = () => ({ 3: 5, 18: 18 })[ATUR().pen] || 10;
+      const namaSisi = (i) => (S.pl && S.pl[i]) || side(i);
+      function akibat(s, o, kena, lama) {
+        const q = 1 - s;
+        if (DUEL()) {
+          S.skor = S.skor || [0, 0];
+          const w = kena ? q : s;
+          S.seri = S.seri || [0, 0];
+          S.seri[w]++;
+          S.seri[1 - w] = 0;
+          const bonus = S.seri[w] >= 2 ? 5 : 0;
+          const ubah = kena
+            ? [[q, 15 + bonus]]
+            : [[s, NILAI(S.pend) + bonus], ...(o >= 0 ? [[q, -MELESET()]] : [])];
+          ubah.forEach(([i, n]) => (S.skor[i] += n));
+          const teks = SEGEL()
+            ? T('Points recorded and sealed.', 'Poin dicatat dan disegel.')
+            : ubah.map(([i, n]) => `${namaSisi(i)} ${n > 0 ? '+' : ''}${n}`).join(', ') +
+              T(' points.', ' poin.');
+          return [' ' + teks, SEGEL() ? 0 : Math.abs(ubah[0][1])];
+        }
+        const d = Math.round(S.j.reduce((a, v, i) => a + v - lama[i], 0) / 3);
+        const sebab = kena
+          ? T('the objection was sustained', 'keberatan diterima')
+          : o >= 0
+            ? T('the objection missed', 'keberatan meleset')
+            : T('the point went through', 'langkahnya masuk');
+        const ke = side(d > 0 ? 0 : 1);
+        const tutup = S.diff >= 3 || ATUR().neraca === 0;
+        return [
+          ' ' +
+            (!d
+              ? T('The scales did not move', 'Neraca tidak bergeser')
+              : tutup
+                ? T(`The scales moved toward ${ke}`, `Neraca bergeser ke ${ke}`)
+                : T(
+                    `The scales moved ${Math.abs(d)} toward ${ke}`,
+                    `Neraca bergeser ${Math.abs(d)} ke ${ke}`,
+                  )) +
+            T(' because ', ' karena ') +
+            sebab +
+            '.',
+          null,
+        ];
+      }
+      function shift(s, g) {
+        const d = s ? -1 : 1;
+        S.j = S.j.map((v, i) => clamp(v + d * g * [1, 0.8, 1.2][i]));
+      }
+      function resolve(o) {
+        const m = S.pend,
+          s = S.s,
+          q = 1 - s,
+          pen = LV().pen;
+        let msg = side(s) + ' | ' + m.title + '. ',
+          delta = 0;
+        const lama = S.j.slice();
+        if (o >= 0 && o == m.flaw) {
+          S.cred[s] = clamp(S.cred[s] - pen);
+          shift(q, 4);
+          S.ok[q]++;
+          S.pts[q] += 8;
+          delta = 8;
+          if (m.w != null) S.comp[m.w] = clamp(S.comp[m.w] - 12);
+          if (m.e != null) {
+            S.dead.push(m.e);
+            S.exposed = 1;
+          }
+          msg += T('Objection SUSTAINED: ', 'Keberatan DITERIMA: ') + OBJ()[o] + '.';
+          beep(880, 0.15, 'sine');
+          beep(1180, 0.2, 'sine', 0.14);
+        } else {
+          const g = m.gain * (0.5 + S.cred[s] / 200);
+          shift(s, g);
+          S.pts[s] += g;
+          delta = g;
+          if (m.w != null) S.comp[m.w] = clamp(S.comp[m.w] - (m.hit || (m.id.endsWith('c') ? 22 : 10)));
+          if (m.kill != null) {
+            S.dead.push(m.kill);
+            S.exposed = 1;
+          }
+          if (m.id.endsWith('c') && m.gain > 10) msg += C()[4][m.w][4] + ' ';
+          if (o >= 0) {
+            S.cred[q] = clamp(S.cred[q] - pen);
+            msg += T('Objection overruled. ', 'Keberatan ditolak. ');
+            beep(180, 0.3, 'sawtooth');
+          }
+        }
+        if (m.card) S.card[s] = 1;
+        else if (m.z) S.closed[s + '-' + S.r] = 1;
+        else S.used[m.id] = (S.used[m.id] || 0) + 1;
+        const [baris, poin] = akibat(s, o, o >= 0 && o == m.flaw, lama);
+        msg += baris;
+        msg = msg.replace(/ {2,}/g, ' ');
+        if (poin !== null) delta = poin;
+        if (m.t && s == 1) S.saksiT = 1;
+        if ((m.t || (m.w != null && !m.card)) && !(o >= 0 && o == m.flaw))
+          msg += ` 🗣 ${m.t ? C()[1] : C()[4][m.w][0]}: “${m.t ? D()[5] : D()[3][m.w]}”`;
+        if (!human(s) && S.r >= 2 && SISA(s) !== undefined) msg += ' ⚖ ' + efek(s, rnd() < LV().acc);
+        S.msg = msg;
+        S.log.push({ ronde: S.r, pihak: side(s), teks: msg, bobot: Math.round(delta) });
+        if (S.gm == 'cerita') {
+          const lv = levels(S.role).findIndex((l) => l.kasus.includes(S.ci)),
+            bagus = o >= 0 && o == m.flaw ? q == S.role : s == S.role,
+            pilih = bagus
+              ? [
+                  T(
+                    'Nice! The gallery is whispering about you.',
+                    'Bagus! Pengunjung sidang mulai membicarakanmu.',
+                  ),
+                  T("That's it. Keep the pressure on.", 'Nah, begitu. Terus tekan.'),
+                ]
+              : [
+                  T('Careful. Breathe, then think.', 'Hati-hati. Tarik napas, pikirkan lagi.'),
+                  T("It's not over. Find the weak spot.", 'Belum selesai. Cari celahnya.'),
+                ];
+          S.msg += ` 💬 ${(ATASAN[lv] || ATASAN[0])[0]}: “${pilih[S.r % 2]}”`;
+        }
+        S.phase = 'done';
+      }
+      function next() {
+        if (C()[7] && S.s == 0 && S.r % 2 == 1) S.chal = (S.r - 1) / 2;
+        S.tab = 'act';
+        S.pend = null;
+        S.panggil = null;
+        S.msgF = '';
+        S.fkT = 0;
+        S.phase = 'act';
+        if (S.s != (S.mulai || 0)) S.r++;
+        S.s = 1 - S.s;
+        if (S.r > RONDE()) {
+          S.screen = 'end';
+          gavel();
+        } else if (S.mode == 2) S.screen = 'pass';
+        gavel();
+      }
+      function aiMove() {
+        const f = sifat(),
+          m = moves(S.s),
+          score = (x) => x.gain - (x.flaw >= 0 ? LV().sp * f.care : 0) + f.b(x) + rnd() * LV().noise,
+          celah = KASUS[S.ci].spesial !== undefined && (S.r == 2 || S.r == 5) && m.find((x) => x.flaw >= 0),
+          x = celah || m.map((x) => [score(x), x]).sort((a, b) => b[0] - a[0])[0][1];
+        act({ ...x, text: `“${ucap(S.r - 1 + (S.off || 0))}” ${x.text}` });
+      }
+      function verdict() {
+        if (DUEL()) return verdictAsli();
+        const v = verdictAsli();
+        return C()[7] &&
+          ((v != T('Guilty', 'Bersalah') && v != T('Convicted', 'Divonis Bersalah')) || (S.chalOk || 0) < 2)
+          ? T('Adjourned: your case was not strong enough', 'Ditunda: dakwaan Anda belum cukup kuat')
+          : v;
+      }
+      // UU 48/2009: minimal 3 hakim; Pengadilan HAM 5 (UU 26/2000); perkara anak hakim tunggal (UU 11/2012)
+      const JML = () => {
+        const k = KASUS[S.ci] || {},
+          p = String((k.id || {}).pasal || '');
+        return (
+          k.hakim ||
+          (/HAM berat|genosida|kejahatan terhadap kemanusiaan|26 Tahun 2000|26\/2000/i.test(p)
+            ? 5
+            : /SPPA|11 Tahun 2012|11\/2012/i.test(p)
+              ? 1
+              : 3)
+        );
+      };
+      const HAKIM = () => {
+        const [a, b, c] = S.j,
+          n = JML();
+        return n == 5
+          ? [a, b, c, Math.round((a + b) / 2), Math.round((b + c) / 2)]
+          : n == 1
+            ? [Math.round((a + b + c) / 3)]
+            : [a, b, c];
+      };
+      const NAMA_HAKIM = () =>
+        JML() == 1
+          ? [T('Sole judge', 'Hakim Tunggal')]
+          : [
+              T('Presiding', 'Hakim Ketua'),
+              ...['I', 'II', 'III', 'IV'].slice(0, JML() - 1).map((r) => T('Member ', 'Anggota ') + r),
+            ];
+      function verdictAsli() {
+        if (DUEL()) {
+          const [x, y] = S.skor || [0, 0];
+          if (S.sys == 'us')
+            return Math.abs(x - y) < 10
+              ? T('Hung Jury', 'Juri Buntu')
+              : x > y
+                ? T('Guilty', 'Bersalah')
+                : T('Not Guilty', 'Tidak Bersalah');
+          return x > y ? T('Convicted', 'Divonis Bersalah') : T('Acquitted', 'Dibebaskan');
+        }
+        const a = (S.j[0] + S.j[1] + S.j[2]) / 3;
+        if (S.sys == 'us')
+          return S.j[0] >= 62
+            ? T('Guilty', 'Bersalah')
+            : S.j[0] <= 45
+              ? T('Not Guilty', 'Tidak Bersalah')
+              : T('Hung Jury', 'Juri Buntu');
+        if (HAKIM().filter((v) => v >= 60).length > JML() / 2) return T('Convicted', 'Divonis Bersalah');
+        return a >= 45
+          ? T('Released from all charges', 'Lepas dari Segala Tuntutan')
+          : T('Acquitted', 'Dibebaskan');
+      }
+      const ico = (p) =>
+        `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${p}</svg>`;
+      const GAVEL = ico('<path d="M13 3l8 8M9 7l8 8M14 4l-6 6M20 10l-6 6M12 12l-9 9M13 22h9"/>');
+      const ICON = {
+        doc: '<path d="M12 4h17l9 9v31H12zM29 4v9h9M18 22h14M18 29h14M18 36h9"/>',
+        money: '<path d="M4 12h40v24H4zM24 18a6 6 0 1 0 .1 0M10 18v12M38 18v12"/>',
+        clock: '<path d="M24 6a18 18 0 1 0 .1 0M24 13v11l8 5"/>',
+        pc: '<path d="M9 9h30v22H9zM4 39h40l-5-8H9z"/>',
+        man: '<path d="M24 8a8 8 0 1 0 .1 0M9 42c0-20 30-20 30 0"/>',
+        scale: '<path d="M24 6v36M14 42h20M8 12h32M8 12l-5 13h10zM40 12l-5 13h10z"/>',
+      };
+      const svg = (k) =>
+        `<svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
+      const esc = (s) =>
+        String(s).replace(/[&<>"]/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[m]);
+      const whoName = (i) => (i < 2 ? C()[4][i][0] : C()[1]);
+      // Jawaban lokal berbasis kata kunci
+      // Mesin dialog lokal (tanpa LLM): normalisasi, skor maksud, ingatan, tekanan
+      const GAUL = {
+        gmna: 'bagaimana',
+        bgmn: 'bagaimana',
+        knapa: 'kenapa',
+        dimna: 'dimana',
+        kapn: 'kapan',
+        sapa: 'siapa',
+        sp: 'siapa',
+        apaan: 'apa',
+        ap: 'apa',
+        blm: 'belum',
+        dgn: 'dengan',
+        dr: 'dari',
+        jg: 'juga',
+        aja: 'saja',
+        bener: 'benar',
+        bnr: 'benar',
+        boong: 'bohong',
+        ngapain: 'melakukan apa',
+        kalo: 'kalau',
+        klo: 'kalau',
+        abis: 'sesudah',
+        sblm: 'sebelum',
+        stlh: 'sesudah',
+        thx: 'makasih',
+        mksh: 'makasih',
+        y: 'ya',
+        iy: 'ya',
+        iya: 'ya',
+        yoi: 'ya',
+        gak: 'tidak',
+        ga: 'tidak',
+        nggak: 'tidak',
+        gk: 'tidak',
+        knp: 'kenapa',
+        napa: 'kenapa',
+        gmn: 'bagaimana',
+        gimana: 'bagaimana',
+        kpn: 'kapan',
+        dmn: 'dimana',
+        sy: 'saya',
+        km: 'kamu',
+        lu: 'kamu',
+        lo: 'kamu',
+        trs: 'terus',
+        yg: 'yang',
+        sm: 'sama',
+        tdk: 'tidak',
+        bkn: 'bukan',
+        udh: 'sudah',
+        udah: 'sudah',
+      };
+      const rapi = (q) =>
+        q
+          .toLowerCase()
+          .replace(/[^a-z0-9\s]/g, ' ')
+          .split(/\s+/)
+          .filter(Boolean)
+          .map((w) => GAUL[w] || w)
+          .join(' ');
+      const KAMUS =
+        'kapan waktu tanggal dimana lokasi tempat posisi cerita ceritakan jelaskan kronologi kejadian terjadi motif kepentingan alasan kenapa mengapa bagaimana siapa jabatan pekerjaan hubungan kenal terdakwa bohong mengaku bersalah pelaku melakukan yakin bukti dokumen sebelum sesudah perasaan marah takut dakwaan pasal saksi ulangi maksud bantuan tolong kesimpulan keberatan lanjut terus malam setelah'.split(
+          ' ',
+        );
+      const jarak = (a, b) => {
+        const d = [...Array(a.length + 1)].map((_, i) => [i]);
+        for (let j = 1; j <= b.length; j++) d[0][j] = j;
+        for (let i = 1; i <= a.length; i++)
+          for (let j = 1; j <= b.length; j++) {
+            d[i][j] = Math.min(
+              d[i - 1][j] + 1,
+              d[i][j - 1] + 1,
+              d[i - 1][j - 1] + (a[i - 1] == b[j - 1] ? 0 : 1),
+            );
+            if (i > 1 && j > 1 && a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1])
+              d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+          }
+        return d[a.length][b.length];
+      };
+      const betul = (t) => {
+        // huruf berulang dan salah ketik 1-2 huruf, termasuk nama saksi dan bukti
+        const kamus = KAMUS.concat(rapi([...C()[3], ...C()[4]].map((x) => x[0]).join(' ')).split(' '));
+        return t
+          .replace(/([a-z])\1{2,}/g, '$1')
+          .split(' ')
+          .map((w) =>
+            w.length < 5 || kamus.includes(w)
+              ? w
+              : kamus.find((k) => k.length > 3 && jarak(w, k) <= (w.length > 7 ? 2 : 1)) || w,
+          )
+          .join(' ');
+      };
+      const UMUM =
+        /^(yang|dan|dari|pada|untuk|dengan|the|and|from|sang|para|saksi|bukti|warga|kepala|tidak|sebelum|sesudah)$/;
+      const sebut = (t, nama) =>
+        nama
+          .toLowerCase()
+          .split(/\W+/)
+          .some((k) => k.length > 2 && !UMUM.test(k) && new RegExp('\\b' + k).test(t));
+      const cariBukti = (t) => {
+        const n = t.match(/\b(?:bukti|exhibit) (?:ke ?)?([123])\b/);
+        return n ? n[1] - 1 : C()[3].findIndex((x) => sebut(t, x[0]));
+      };
+      const NIAT = {
+        korban: /korban|rugi|kerugian|terluka|dampak|akibat|victim|damage/,
+        menurut: /menurut (anda|kamu|saudara)|pendapat|siapa (pelaku|yang salah)|opinion|who did/,
+        sumpah: /sumpah|janji jujur|berjanji|swear|oath/,
+        watak: /orangnya|sifat(nya)?|seperti apa|karakter|kebiasaan|what is (he|she) like/,
+        saksimata: /ada yang (lihat|tahu|dengar)|siapa (yang )?(lihat|tahu)|sendirian|witnessed/,
+        ingat: /(masih )?ingat|lupa|remember|forget/,
+        beda: /kontradiksi|bertentangan|tidak cocok|beda|berubah|berbeda|contradict|inconsistent/,
+        bantuan: /\b(bantu|bantuan|tolong|help)\b|tanya apa|bingung|harus (apa|bagaimana)/,
+        ulangi: /ulangi|maksud(nya)?\b|tidak (paham|mengerti)|repeat|what do you mean/,
+        kasar: /\b(bodoh|tolol|goblok|anjing|bangsat|stupid|idiot)\b/,
+        maaf: /\b(maaf|sorry)\b/,
+        tenang: /tenang|santai|pelan pelan|jangan (takut|gugup)|calm|relax/,
+        ancam: /awas|ancam|penjara(kan)? (kamu|anda|saudara)|sumpah palsu|perjury/,
+        dakwaan: /dakwaan|pasal|tuduhan|perkara apa|kasus apa|charge/,
+        lain: /saksi (lain|satunya)|orang lain|siapa lagi|other witness|anyone else/,
+        rasa: /perasaan|merasa|marah|takut|sedih|feel|angry|afraid/,
+        sebelum: /sebelum(nya)?|awal(nya)?|before/,
+        akhir: /akhirnya|terakhir|ujungnya|finally|in the end/,
+        alibi: /alibi|sedang apa|berada|bersama siapa|with whom|were you/,
+        sapa: /\b(halo|hai|hi|hello|selamat|permisi)\b/,
+        siapa: /siapa (anda|kamu|saudara|nama)|perkenalkan|nama|jabatan|pekerjaan|who are|your (name|job)/,
+        kapan: /\b(kapan|jam|waktu|tanggal|when|time|date)\b/,
+        mana: /di ?mana|lokasi|tempat|posisi|where/,
+        kronologi:
+          /apa yang (terjadi|anda|saudara|kamu)|kejadian|peristiwa|bagaimana|gambarkan|what happened|cerita|jelaskan|urutan|kronologi|lihat|dengar|happen|tell|explain|saw/,
+        lanjut: /^(lalu|terus|lanjut|kemudian|selanjutnya|and then|go on)|setelah itu|sesudah itu/,
+        relasi: /kenal|hubungan|dekat|musuh|teman|terdakwa|know|relation/,
+        tuduh:
+          /bohong|dusta|palsu|ngarang|karang|benarkah|masa sih|serius|jujur|ngaku|mengaku|bersalah|pelaku|melakukan|yakin|sungguh|lie|guilty|sure|did you/,
+        motif:
+          /motif|kepentingan|untung|dendam|kok bisa|buat apa|untuk apa|demi|kenapa|mengapa|alasan|why|motive|benefit|bayar|uang|janji/,
+        terima: /terima kasih|makasih|cukup|selesai|thank/,
+      };
+      // Mood saksi: kesal (dari sikap penanya), goyah (dari tekanan), terbuka (dari keramahan), lelah
+      const ingatan = (i) =>
+        ((S.ingat = S.ingat || {})[S.s + '-' + i] = S.ingat[S.s + '-' + i] || { n: {}, step: 0 });
+      const mood = (i) => {
+        const M = (S.ingat || {})[S.s + '-' + i] || {};
+        const c = i == 2 ? 100 : S.comp[i];
+        const n = M.n || {};
+        return (M.kesal || 0) >= 2
+          ? 'kesal'
+          : (M.kesal || 0) == 1
+            ? 'takut'
+            : c <= 65
+              ? 'goyah'
+              : c <= 82
+                ? 'gelisah'
+                : (n.rasa || 0) + (n.korban || 0) >= 2
+                  ? 'sedih'
+                  : (M.gagal || 0) >= 3
+                    ? 'bingung'
+                    : (n.tuduh || 0) >= 2
+                      ? 'pede'
+                      : (M.ramah || 0) >= 2
+                        ? 'terbuka'
+                        : (M.tanya || 0) >= 12
+                          ? 'lelah'
+                          : 'tenang';
+      };
+      // [ikon wajah (alis + mulut), id, en]
+      const wajah = (d) => ico('<circle cx="12" cy="12" r="10"/><path d="M9 10v.1M15 10v.1' + d + '"/>');
+      const MOOD = {
+        tenang: [wajah('M8 15h8'), 'Tenang', 'Calm'],
+        terbuka: [wajah('M8 14q4 4 8 0'), 'Terbuka', 'Open'],
+        pede: [wajah('M7 7l4 1M13 7l4-1M9 15q4 2 7-1'), 'Percaya diri', 'Confident'],
+        bingung: [wajah('M14 7q2-1 3 0M8 16l3-1 2 1 3-1'), 'Bingung', 'Confused'],
+        sedih: [wajah('M8 17q4-4 8 0M7 13v2'), 'Sedih', 'Sad'],
+        takut: [wajah('M7 8l3-2M17 8l-3-2M10 16a2 2 0 1 0 4 0a2 2 0 1 0-4 0'), 'Takut', 'Afraid'],
+        gelisah: [wajah('M8 16q2-2 4 0t4 0'), 'Gelisah', 'Nervous'],
+        goyah: [wajah('M7 8l3-1M17 8l-3-1M8 17q4-3 8 0M19 6v3'), 'Goyah', 'Shaken'],
+        kesal: [wajah('M7 7l4 2M17 7l-4 2M8 17q4-3 8 0'), 'Kesal', 'Annoyed'],
+        lelah: [wajah('M7 10h4M13 10h4M9 16h6'), 'Lelah', 'Tired'],
+      };
+      function answer(i, q) {
+        const M = ingatan(i),
+          t = betul(rapi(q)),
+          awal = mood(i);
+        M.tanya = (M.tanya || 0) + 1;
+        const lunak = NIAT.maaf.test(t) || NIAT.tenang.test(t);
+        if (NIAT.kasar.test(t) || NIAT.ancam.test(t)) M.kesal = (M.kesal || 0) + (NIAT.kasar.test(t) ? 2 : 1);
+        else if (lunak) M.kesal = 0;
+        if (lunak || NIAT.sapa.test(t) || /terima kasih|makasih|silakan|mohon/.test(t))
+          M.ramah = (M.ramah || 0) + 1;
+        // Saksi yang kesal menutup diri, kecuali disodori bukti
+        if (awal == 'kesal' && !lunak && cariBukti(t) < 0)
+          return [
+            'man',
+            T(
+              '<i>(folds arms)</i> Not while you talk to me like that. Show an exhibit, or apologise.',
+              '<i>(melipat tangan)</i> Saya malas menjawab kalau begitu caranya. Tunjukkan bukti, atau minta maaf dulu.',
+            ),
+          ];
+        const [k, a] = jawabSaksi(i, t);
+        const kini = mood(i);
+        let tambah = '';
+        if (kini == 'terbuka' && !M.bisik && i != 2) {
+          M.bisik = 1;
+          const n = C()[3].findIndex((x) => x[1] != C()[4][i][2]);
+          if (n >= 0)
+            tambah = `<br>${T('Since you are polite: check ', 'Karena Saudara sopan, saya beri tahu: coba dalami ')}"${C()[3][n][0]}".`;
+        } else if (kini == 'lelah' && M.tanya % 4 == 0)
+          tambah = `<br><i>${T('(sighs) Are we nearly done?', '(menghela napas) Masih banyak pertanyaannya?')}</i>`;
+        const gaya = {
+          takut: T('(swallows)', '(menelan ludah)'),
+          sedih: T('(looks down)', '(menunduk)'),
+          pede: T('(lifts chin)', '(mengangkat dagu)'),
+          bingung: T('(frowns)', '(mengernyit)'),
+        }[kini];
+        return [k, (gaya ? `<i>${gaya}</i> ` : '') + a + tambah];
+      }
+      function jawabSaksi(i, q) {
+        const c = C(),
+          d = D(),
+          t = q,
+          def = i == 2,
+          w = def ? null : c[4][i];
+        const M = ((S.ingat = S.ingat || {})[S.s + '-' + i] = S.ingat[S.s + '-' + i] || { n: {}, step: 0 });
+        const tekan = (v) => {
+          if (!def)
+            S.comp[i] = Math.max(55, Math.round(S.comp[i] - v * (S.gm == 'cerita' ? KURVA().tekan : 1)));
+        };
+        const tebak = M.tebak;
+        M.tebak = null;
+        if (tebak && /^(ya|benar|betul|yes)\b/.test(t)) return jawabSaksi(i, betul(rapi(tebak)));
+        if (tebak && /^(tidak|bukan|no)\b/.test(t))
+          return [
+            'man',
+            T('Then ask it in your own words.', 'Kalau begitu, sampaikan dengan kalimat Saudara sendiri.'),
+          ];
+        const e = cariBukti(t);
+        const niat =
+          e >= 0
+            ? 'bukti' + e
+            : Object.keys(NIAT).find((k) => k != 'sapa' && NIAT[k].test(t)) ||
+              (/bukti|dokumen|evidence|proof/.test(t) ? 'bukti' : NIAT.sapa.test(t) ? 'sapa' : '');
+        const ulang = (M.n[niat] = (M.n[niat] || 0) + 1) - 1;
+        const rasa = () =>
+          def || S.comp[i] > 80
+            ? ''
+            : S.comp[i] > 65
+              ? T('<i>(shifts nervously)</i> ', '<i>(gelisah)</i> ')
+              : T('<i>(voice shaking)</i> ', '<i>(suara bergetar)</i> ');
+        const say1 = (k, a) => [k, rasa() + a];
+        if (niat && ulang && !/lanjut|kronologi|sapa|terima/.test(niat) && ulang < 2) {
+          tekan(2);
+        } else if (ulang >= 2 && !/lanjut|kronologi/.test(niat) && niat)
+          return say1(
+            'man',
+            T(
+              'You keep asking the same thing. My answer stands. Try another angle.',
+              'Saudara bertanya hal yang sama terus. Jawaban saya tetap. Coba dari sisi lain.',
+            ),
+          );
+        if (e >= 0) {
+          const x = c[3][e],
+            urai = d[4][e];
+          if (def)
+            return say1(
+              'doc',
+              T(`About "${x[0]}": `, `Soal "${x[0]}": `) +
+                (x[1] == 1
+                  ? T('Please look closely: ', 'Tolong perhatikan baik-baik: ') + urai
+                  : T('That does not prove I did it.', 'Itu tidak membuktikan saya pelakunya.')),
+            );
+          if (x[1] != w[2]) {
+            // Konfrontasi: bukti pihak lawan menggoyahkan saksi
+            const baru = ulang == 0;
+            if (baru) tekan(14);
+            return say1(
+              'doc',
+              `${urai} ${x[2] ? T('...Honestly, about that: ', '...Jujur, soal itu: ') + x[2] : T('...I cannot explain that.', '...Itu tidak bisa saya jelaskan.')}${baru ? `<br><b>${T('The witness wavers.', 'Saksi goyah.')}</b>` : ''}`,
+            );
+          }
+          return say1(
+            'doc',
+            urai +
+              ' ' +
+              (x[2]
+                ? T('I am fairly sure it means what we say.', 'Menurut saya artinya jelas.')
+                : T('It supports my account.', 'Itu sejalan dengan keterangan saya.')),
+          );
+        }
+        const acak = (a) => a[((M.gagal || 0) + ulang) % a.length];
+        const lawanBicara = () => (def ? c[4][0] : c[4][1 - i]);
+        if (niat == 'bantuan')
+          return [
+            'man',
+            T(
+              'You may ask: what happened, when, where, why, or "exhibit 2".',
+              'Saudara bisa bertanya: apa yang terjadi, kapan, di mana, apa sebelumnya, kenapa, soal saksi lain, atau "bukti 2".',
+            ),
+          ];
+        if (niat == 'ulangi') {
+          const lalu = (S.chat[S.s] || []).filter((m) => m.i == i).pop();
+          return [
+            'man',
+            lalu
+              ? T('I said: ', 'Maksud saya begini: ') + lalu.a.replace(/<[^>]+>[^<]*<\/[^>]+>|<br>/g, '')
+              : T('I have not said anything yet.', 'Saya belum mengatakan apa-apa.'),
+          ];
+        }
+        if (niat == 'kasar')
+          return say1('scale', T('Please mind your words in court.', 'Mohon jaga ucapan di ruang sidang.'));
+        if (niat == 'maaf') return say1('man', T('Never mind. Continue.', 'Tidak apa-apa. Silakan lanjut.'));
+        if (niat == 'tenang') {
+          if (!def && !ulang) S.comp[i] = Math.min(100, S.comp[i] + 8);
+          return [
+            'man',
+            T(
+              '<i>(breathes)</i> Thank you.',
+              '<i>(menarik napas)</i> Baik, terima kasih. Saya coba jawab pelan-pelan.',
+            ),
+          ];
+        }
+        if (niat == 'ancam') {
+          tekan(4);
+          return say1(
+            'scale',
+            T('There is no need to threaten me.', 'Tidak perlu mengancam. Saya akan menjawab semampu saya.'),
+          );
+        }
+        if (niat == 'dakwaan') return say1('doc', T('The charge: ', 'Dakwaannya: ') + c[2]);
+        if (niat == 'lain')
+          return say1(
+            'man',
+            T('You should also hear ', 'Coba dengar juga ') + `${lawanBicara()[0]} (${lawanBicara()[1]}).`,
+          );
+        if (niat == 'rasa') {
+          tekan(4);
+          return say1(
+            'man',
+            def
+              ? d[5]
+              : acak([
+                  T('It has not been easy for me.', 'Jujur, ini tidak mudah bagi saya.'),
+                  T('I am worried how this ends.', 'Saya khawatir bagaimana akhirnya.'),
+                ]) +
+                  ' ' +
+                  d[3][i],
+          );
+        }
+        if (niat == 'sebelum')
+          return say1('clock', T('It started like this: ', 'Awalnya begini: ') + d[2][0]);
+        if (niat == 'akhir') return say1('clock', T('In the end: ', 'Ujungnya: ') + d[2][d[2].length - 1]);
+        if (niat == 'alibi') {
+          tekan(4);
+          return say1('pc', def ? d[5] : d[3][i]);
+        }
+        const pernyataan = d[3][def ? 0 : i];
+        if (niat == 'korban')
+          return say1('man', T('The harm is in the charge: ', 'Kerugiannya ada di dakwaan: ') + c[2]);
+        if (niat == 'menurut') {
+          tekan(3);
+          return say1(
+            'scale',
+            def
+              ? d[5]
+              : acak([
+                  T('I can only say what I saw. ', 'Saya hanya bisa bicara yang saya alami. '),
+                  T('If you ask me: ', 'Kalau boleh jujur: '),
+                ]) + pernyataan,
+          );
+        }
+        if (niat == 'sumpah')
+          return say1(
+            'scale',
+            T('I have taken the oath and I stand by it.', 'Saya sudah disumpah dan saya pegang itu.'),
+          );
+        if (niat == 'watak') return say1('man', d[1]);
+        if (niat == 'saksimata')
+          return say1(
+            'man',
+            T('You can ask ', 'Saudara bisa tanyakan juga ke ') +
+              lawanBicara()[0] +
+              '. ' +
+              T('As for me: ', 'Kalau saya: ') +
+              pernyataan,
+          );
+        if (niat == 'ingat') {
+          tekan(3);
+          return say1(
+            'clock',
+            !def && S.comp[i] <= 70
+              ? T('Some details are blurry now.', 'Jujur, ada bagian yang mulai kabur di ingatan saya.')
+              : T('I remember it: ', 'Saya masih ingat: ') + d[2][Math.min(1, d[2].length - 1)],
+          );
+        }
+        if (niat == 'beda') {
+          tekan(6);
+          return say1(
+            'doc',
+            T(
+              'Which part clashes? Name the exhibit and I will answer.',
+              'Bagian mana yang tidak cocok? Sebut buktinya, biar saya jawab.',
+            ),
+          );
+        }
+        if (niat == 'bukti')
+          return say1(
+            'doc',
+            T('Which exhibit? ', 'Bukti yang mana? ') + c[3].map((x, n) => `${n + 1}. ${x[0]}`).join('; '),
+          );
+        if (niat == 'sapa') return say1('man', T('Good day. Go ahead.', 'Selamat siang. Silakan bertanya.'));
+        if (niat == 'terima') return say1('man', T('You are welcome.', 'Sama-sama.'));
+        if (niat == 'siapa')
+          return say1(
+            'man',
+            def
+              ? T(`I am ${c[1]}. `, `Saya ${c[1]}. `) + d[1]
+              : T(`${w[0]}, ${w[1]}.`, `Saya ${w[0]}, ${w[1]}.`),
+          );
+        if (niat == 'kapan' || niat == 'mana') {
+          tekan(3);
+          return say1(
+            'clock',
+            T('What I remember: ', 'Seingat saya: ') + d[2][niat == 'mana' ? d[2].length - 1 : 0],
+          );
+        }
+        if (niat == 'kronologi' || niat == 'lanjut') {
+          if (niat == 'kronologi' && !ulang) return say1('pc', def ? d[5] : d[3][i]);
+          const k = d[2][M.step++];
+          return say1(
+            'pc',
+            k
+              ? k
+              : T(
+                  'That is all of it. Ask about something specific.',
+                  'Sudah semua. Tanyakan hal yang lebih khusus.',
+                ),
+          );
+        }
+        if (niat == 'motif') {
+          tekan(8);
+          if (def) return say1('scale', d[5]);
+          return say1(
+            'scale',
+            S.comp[i] <= 70
+              ? T('...All right. What is at stake for me: ', '...Baiklah. Kepentingan saya memang ada: ') +
+                  w[4]
+              : T(
+                  'I am only telling the truth. <i>(avoids your eyes)</i>',
+                  'Saya cuma bicara apa adanya. <i>(menghindari tatapan)</i>',
+                ),
+          );
+        }
+        if (niat == 'relasi')
+          return say1(
+            'man',
+            def
+              ? d[1]
+              : T(
+                  `I am involved as ${w[1].toLowerCase()}. My concern is ${w[3]}.`,
+                  `Saya terlibat sebagai ${w[1].toLowerCase()}. Yang saya tahu menyangkut ${w[3]}.`,
+                ),
+          );
+        if (niat == 'tuduh') {
+          tekan(S.comp[i] < 80 ? 7 : 3);
+          return say1(
+            'scale',
+            def
+              ? T('No. ', 'Tidak. ') + d[5]
+              : S.comp[i] <= 60
+                ? T(
+                    'Maybe I did not see everything as clearly as I said.',
+                    'Mungkin... tidak semua saya lihat sejelas yang saya bilang.',
+                  )
+                : T(
+                    'I am under oath. If you doubt me, show me an exhibit.',
+                    'Saya sudah disumpah. Kalau ragu, tunjukkan buktinya.',
+                  ),
+          );
+        }
+        // Cadangan bertingkat untuk ketikan salah atau tidak jelas
+        const g = (M.gagal = (M.gagal || 0) + 1);
+        const contoh = ASK()[g % ASK().length];
+        const tawar = (k) => (
+          (M.tebak = k),
+          ['man', T(`Do you mean "${k}"? Answer yes or no.`, `Maksud Saudara "${k}"? Jawab ya atau tidak.`)]
+        );
+        if (/^[0-9 ]+$/.test(t))
+          return [
+            'man',
+            T(
+              'A number alone is unclear. Did you mean an exhibit? Type "exhibit 1".',
+              'Angka saja belum jelas. Maksudnya bukti? Ketik "bukti 1".',
+            ),
+          ];
+        if (!t || !/[aiueo]/.test(t) || /(.{2,3})\1\1|[bcdfghjklmnpqrstvwxz]{5}/.test(t))
+          return [
+            'man',
+            acak([
+              T('I could not read that. Please retype.', 'Ketikannya tidak terbaca. Coba ketik ulang.'),
+              T('That looks like random letters.', 'Sepertinya hurufnya acak. Pelan-pelan saja, Saudara.'),
+            ]) + ` (${contoh})`,
+          ];
+        if (t.split(' ').length > 18)
+          return [
+            'man',
+            T(
+              'That is a lot at once. One question at a time, please.',
+              'Panjang sekali. Tolong satu pertanyaan saja dulu.',
+            ) + ` (${contoh})`,
+          ];
+        const nama = [...c[4].map((x) => x[0]), c[1]].find((n) => sebut(t, n));
+        if (nama)
+          return [
+            'man',
+            T(
+              `What about ${nama}? Ask about their role, the time, or an exhibit.`,
+              `Soal ${nama}, mau tahu apa? Hubungannya, waktunya, atau buktinya?`,
+            ),
+          ];
+        if (/\b(the|is|are|you|was)\b/.test(t) && S.lang != 'en')
+          return ['man', 'Saya lebih lancar bahasa Indonesia. Bisa diulang?'];
+        if (/^(ya|tidak|oke|ok|hmm+|oh|baik)$/.test(t))
+          return ['man', T('Noted. Your next question?', 'Baik. Apa pertanyaan berikutnya?')];
+        const dekat = ASK().find((a) =>
+          rapi(a)
+            .split(' ')
+            .some((w) => w.length > 3 && t.includes(w.slice(0, 4))),
+        );
+        if (dekat) return tawar(dekat);
+        if (t.split(' ').length < 3) return tawar(contoh);
+        if (g > 2)
+          return [
+            'man',
+            T('Try one of these: ', 'Coba salah satu ini: ') +
+              ASK()
+                .map((a) => `"${a}"`)
+                .join(', '),
+          ];
+        return [
+          'man',
+          acak([
+            T(
+              'I do not follow. Ask about one thing at a time.',
+              'Saya belum menangkap maksudnya. Tanyakan satu hal saja.',
+            ),
+            T(
+              'Sorry, my mind wandered. What exactly do you want to know?',
+              'Maaf, saya kurang menangkap. Sebenarnya apa yang ingin Saudara tahu?',
+            ),
+            T(
+              'Are you asking or stating? Please put it as a question.',
+              'Itu pertanyaan atau pernyataan? Coba jadikan kalimat tanya.',
+            ),
+            T(
+              'Can you say it more simply? Start with what, when or why.',
+              'Bisa lebih sederhana? Mulai dengan apa, kapan, atau kenapa.',
+            ),
+            T(
+              `Is this about an exhibit? For example "${c[3][0][0]}".`,
+              `Apakah ini soal bukti? Misalnya "${c[3][0][0]}".`,
+            ),
+          ]),
+        ];
+      }
+      // Saran pertanyaan mengikuti apa yang belum ditanyakan
+      const ASK = () => {
+        const i = S.who || 0,
+          c = C(),
+          M = ((S.ingat || {})[S.s + '-' + i] || { n: {} }).n;
+        const lawan = i == 2 ? 0 : c[3].findIndex((x, n) => x[1] != c[4][i][2] && !M['bukti' + n]);
+        const semua = [
+          ['kronologi', T('Tell me what happened', 'Ceritakan yang terjadi')],
+          ['lanjut', T('And then?', 'Lalu setelah itu?')],
+          ['kapan', T('When was it?', 'Kapan kejadiannya?')],
+          ['motif', T('What is your motive?', 'Apa kepentingan Saudara?')],
+          ['tuduh', T('Are you sure you are not lying?', 'Yakin tidak berbohong?')],
+        ];
+        const s = semua
+          .filter(([k]) => (k == 'lanjut' ? M.kronologi : !M[k]))
+          .map((x) => x[1])
+          .slice(0, 3);
+        if (lawan >= 0) s.push(T('Explain this: ', 'Jelaskan ini: ') + c[3][lawan][0]);
+        return s.length ? s : [T('Thank you', 'Terima kasih')];
+      };
+      function say(q) {
+        q = q.trim().slice(0, 160);
+        if (!q) return;
+        const i = S.who || 0,
+          habis = S.gm == 'cerita' && (S.nanya || 0) >= KURVA().tanya;
+        const [k, a] = habis
+          ? [
+              'clock',
+              T(
+                'The judge: question time is over. Make your move.',
+                'Hakim: waktu tanya jawab habis. Silakan lanjut ke langkah sidang.',
+              ),
+            ]
+          : answer(i, q);
+        if (!habis) S.nanya = (S.nanya || 0) + 1;
+        S.chat[S.s] = [...S.chat[S.s], { i, q, k, a }].slice(-8);
+        beep(520, 0.08, 'sine');
+      }
+      function chat() {
+        S.chat = S.chat || [[], []];
+        const i = S.who || 0;
+        return `<h2>${T('Question the parties', 'Tanya jawab perkara')}</h2><div class="row">${(C()[7] ? [0, 1] : [0, 1, 2]).map((n) => btn('who:' + n, whoName(n), i == n)).join('')}</div><p><small>${T('Mood', 'Suasana hati')}: ${MOOD[mood(i)][0]} <b>${T(MOOD[mood(i)][2], MOOD[mood(i)][1])}</b>${S.gm == 'cerita' ? ` · ${T('Questions left', 'Sisa pertanyaan')}: ${Math.max(0, KURVA().tanya - (S.nanya || 0))}` : ''}</small></p><div id="log" aria-live="polite">${S.chat[S.s].map((m) => `<p class="me">${esc(m.q)}</p><div class="them">${svg(m.k)}<div><b>${whoName(m.i)}</b><br>${m.a}</div></div>`).join('') || `<small>${T('Type a question, or tap a suggestion.', 'Ketik pertanyaan, atau ketuk saran di bawah.')}</small>`}</div><div class="row">${ASK()
+          .map((a, n) => btn('ask:' + n, a))
+          .join(
+            '',
+          )}</div><div class="row"><input id="q" maxlength="160" aria-label="${T('Your question', 'Pertanyaan Anda')}" placeholder="${T('Your question', 'Pertanyaan Anda')}">${btn('say', T('Send', 'Kirim'))}</div>`;
+      }
+      const bar = (l, v) =>
+        `<div>${l}: <b>${v}</b><div class="bar" role="meter" aria-valuenow="${v}" aria-valuemin="0" aria-valuemax="100"><i style="width:${v}%"></i></div></div>`;
+      const IK = {
+        'gm:bebas':
+          '<path d="M4 12a8 8 0 1 0 16 0 8 8 0 0 0-16 0M4 12h16M12 4c4 4 4 12 0 16-4-4-4-12 0-16"/>',
+        'gm:latih': '<path d="M3 9l9-4 9 4-9 4zM7 11v5q5 4 10 0v-5"/>',
+        'gm:cerita': '<path d="M12 6C9 4 5 4 3 5v14c2-1 6-1 9 1 3-2 7-2 9-1V5c-2-1-6-1-9 1zM12 6v14"/>',
+        full: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
+        exp: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+        reset: '<path d="M5 12a7 7 0 1 0 2-5M7 3v4h4"/>',
+        menu: '<path d="M4 11l8-7 8 7M6 10v10h12V10"/>',
+        bab: '<path d="M7 5l12 7-12 7z"/>',
+        'tab:act': '<path d="M13 4l7 7M10 7l7 7M12 9l-8 8M4 21h10"/>',
+        'tab:ask': '<path d="M4 5h16v11H10l-5 4v-4H4zM10 9q2-2 4 0t-2 3"/>',
+        'tab:file': '<path d="M3 6h6l2 3h10v11H3z"/>',
+        'tab:log': '<path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/>',
+        mv: '<path d="M4 12h15M13 6l6 6-6 6"/>',
+        say: '<path d="M4 12h15M13 6l6 6-6 6"/>',
+        next: '<path d="M5 5l7 7-7 7M13 5l7 7-7 7"/>',
+        obj: '<path d="M8 3h8l5 5v8l-5 5H8l-5-5V8zM12 8v5M12 17v.1"/>',
+        'o:-1': '<path d="M4 13l5 5L20 6"/>',
+        o: '<path d="M5 21V4h13l-3 4 3 4H5"/>',
+        m: '<path d="M4 5h16v11H10l-5 4v-4H4z"/>',
+        ask: '<path d="M4 5h16v11H10l-5 4v-4H4z"/>',
+        ai: '<path d="M7 9a5 5 0 0 1 10 0c0 4-4 4-4 8a3 3 0 0 1-5 1"/>',
+      };
+      const btn = (a, l, on, dis) => {
+        const d = IK[a] || IK[a.split(':')[0]];
+        return `<button data-a="${a}" class="${on ? 'on' : ''}" ${dis ? 'disabled' : ''}>${d ? ico(d) + ' ' : ''}${l}</button>`;
+      };
+      const svgK = (c, i) =>
+        `<svg class="${c}" viewBox="0 0 100 100" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${i}</svg>`;
+      const K_TUTUP = svgK(
+        '',
+        '<g stroke="#e8c866" stroke-width="4"><circle cx="50" cy="50" r="45"/><circle cx="50" cy="50" r="38" stroke-width="1.5" stroke-dasharray="2 5"/><path d="M50 26v46M36 74h28M26 34h48M26 34L15 57h22zM74 34L63 57h22z"/><circle cx="50" cy="24" r="4" fill="#e8c866"/></g>',
+      );
+      const K_YA = svgK(
+        'i-ya',
+        '<g stroke="#ffd9a0" stroke-width="8"><circle cx="27" cy="50" r="19"/><circle cx="73" cy="50" r="19"/><path d="M41 66q9 7 18 0" stroke-width="5" stroke-dasharray="5 6"/></g>',
+      );
+      const K_TIDAK = svgK(
+        'i-tidak',
+        '<g stroke="#2b5c86" stroke-width="8"><path d="M40 39a19 19 0 1 0 0 26M60 39a19 19 0 1 1 0 26"/><path d="M50 26V14M37 28l-7-9M63 28l7-9" stroke-width="4"/></g><path d="M35 72l12 13 23-27" stroke="#2e8b4a" stroke-width="9"/>',
+      );
+      const figurPeran = (jas, dasi, alat) =>
+        svgK(
+          '',
+          `<circle cx="50" cy="50" r="47" fill="#fff3d8" stroke="#e8c866" stroke-width="4"/><circle cx="50" cy="33" r="15" fill="#d9a066"/><path d="M35 31q1-19 17-17 14 1 13 17-9-2-13-9-6 8-17 9z" fill="#2d1d12"/><path d="M19 85q2-32 31-32t31 32q-31 22-62 0z" fill="${jas}"/><path d="M40 55l10 19 10-19z" fill="#fff"/><path d="M47 58h6l3 17-6 7-6-7z" fill="${dasi}"/>${alat}`,
+        );
+      const K_ROLE = [
+        figurPeran(
+          '#8f1f1c',
+          '#2d1d12',
+          '<g stroke="#e8c866" stroke-width="5"><circle cx="74" cy="65" r="11" fill="#fff8"/><path d="M82 74l9 10"/></g>',
+        ),
+        figurPeran(
+          '#1f4a70',
+          '#a8231f',
+          '<path d="M75 54l15 5v12q-2 12-15 18-13-6-15-18V59z" fill="#e8c866" stroke="#7a4a2b" stroke-width="2"/><path d="M69 70l5 5 8-10" stroke="#1f4a70" stroke-width="4"/>',
+        ),
+      ];
+      const tombolPeran = (i, dis) =>
+        `<button data-a="role:${i}" class="peran p${i}${S.role == i ? ' on' : ''}" ${dis ? 'disabled' : ''}>${K_ROLE[i]}<b>${title(i)}</b></button>`;
+      // ===== Layar putusan: pemungutan suara lalu pembacaan amar =====
+      let waktuSuara = [];
+      function suara() {
+        if (DUEL()) {
+          const [x, y] = S.skor || [0, 0];
+          // Empat kartu pertama selalu 2-2 (urutan acak), kartu kelima penentu
+          const d = x - y,
+            seed = S.seed || 0;
+          if (S.sys == 'us') {
+            const n = Math.max(1, Math.min(11, 6 + Math.round(d / 5))),
+              awal = [0, 7, 3, 10, 5, 1, 8, 11, 2, 6, 9, 4].map((v) => v < n),
+              akhir = Math.abs(d) >= 10 ? awal.map(() => d > 0) : awal;
+            return {
+              us: true,
+              awal,
+              akhir,
+              nama: awal.map((_, i) => `${T('Juror', 'Juri')} ${i + 1}`),
+              g1: T('Guilty', 'Bersalah'),
+              g0: T('Not guilty', 'Tidak bersalah'),
+            };
+          }
+          const menang = d > 0,
+            n = JML(),
+            lawan =
+              n == 1
+                ? 0
+                : n == 3
+                  ? Math.abs(d) > 20
+                    ? 0
+                    : 1
+                  : Math.abs(d) > 30
+                    ? 0
+                    : Math.abs(d) > 15
+                      ? 1
+                      : 2,
+            awal = [...Array(n)].map((_, i) =>
+              i >= n - 1 - 2 * lawan && i < n - 1 && (n - i) % 2 == 0 ? !menang : menang,
+            );
+          return {
+            us: false,
+            awal,
+            akhir: awal,
+            nama: NAMA_HAKIM(),
+            g1: T('Guilty', 'Bersalah'),
+            g0: T('Not guilty', 'Tidak bersalah'),
+          };
+        }
+        const us = S.sys == 'us',
+          g1 = T('Guilty', 'Bersalah'),
+          g0 = T('Not guilty', 'Tidak bersalah');
+        if (!us)
+          return {
+            us,
+            nama: NAMA_HAKIM(),
+            awal: HAKIM().map((x) => x >= 60),
+            akhir: HAKIM().map((x) => x >= 60),
+            g1,
+            g0,
+          };
+        // putaran pertama mengikuti keyakinan juri; putusan bersalah/bebas harus bulat di putaran akhir
+        const n = Math.max(1, Math.min(11, Math.round((S.j[0] / 100) * 12))),
+          urut = [0, 7, 3, 10, 5, 1, 8, 11, 2, 6, 9, 4],
+          awal = urut.map((u) => u < n),
+          akhir = S.j[0] >= 62 ? awal.map(() => true) : S.j[0] <= 45 ? awal.map(() => false) : awal;
+        return { us, nama: awal.map((_, i) => T('Juror ', 'Juri ') + (i + 1)), awal, akhir, g1, g0 };
+      }
+      function hasilPemain() {
+        const v = verdict(),
+          a = verdictAsli();
+        if (S.mode != 1) return null;
+        if (v != a) return [0, T('The case is not won yet', 'Perkara belum dimenangkan')];
+        if (a == T('Hung Jury', 'Juri Buntu')) return [0, T('No winner this time', 'Belum ada pemenang')];
+        const terbukti = a == T('Guilty', 'Bersalah') || a == T('Convicted', 'Divonis Bersalah');
+        return (S.role == 0) == terbukti
+          ? [1, T('YOU WIN', 'ANDA MENANG')]
+          : [-1, T('YOU LOSE', 'ANDA KALAH')];
+      }
+      function pemenangDuel(v) {
+        const a = verdictAsli(),
+          buntu = v != a || a == T('Hung Jury', 'Juri Buntu') || a == T('Draw', 'Seri');
+        const i = a == T('Guilty', 'Bersalah') || a == T('Convicted', 'Divonis Bersalah') ? 0 : 1;
+        return `<div class="nasib n${buntu ? 1 : 2}">${buntu ? T('No winner this time', 'Belum ada pemenang') : `${(S.pl && S.pl[i]) || T(`Player ${i + 1}`, `Pemain ${i + 1}`)} ${T('WINS', 'MENANG')}`}</div>`;
+      }
+      function endView() {
+        const c = C(),
+          s = suara(),
+          v = verdict(),
+          h = hasilPemain(),
+          top = [...S.log].sort((a, b) => b.bobot - a.bobot).slice(0, 3),
+          tot = S.pts[0] + S.pts[1] || 1,
+          n = s.akhir.filter((x) => x).length,
+          kartu = s.nama
+            .map(
+              (nm, i) =>
+                `<div class="suara ${s.akhir[i] ? 'ya' : 'tidak'}${S.tampil ? ' buka' : ''}" data-i="${i}"><div class="isi"><div class="tutup">${K_TUTUP}<span>?</span></div><div class="muka">${K_YA}${K_TIDAK}<b>${s.akhir[i] ? s.g1 : s.g0}</b></div></div><small>${nm}${s.us || DUEL() ? '' : ' · ' + T('conviction ', 'keyakinan ') + HAKIM()[i]}</small></div>`,
+            )
+            .join(''),
+          pihak = [0, 1]
+            .map((i) => {
+              const p = Math.round((S.pts[i] / tot) * 100);
+              return `<div class="pihak"><b>${side(i)}</b><div class="angka">${p}<span>%</span></div><div class="bar"><i style="width:${p}%"></i></div><small>${T('Sustained objections', 'Keberatan diterima')}: ${S.ok[i]} · ${T('Credibility', 'Kredibilitas')}: ${S.cred[i]}</small></div>`;
+            })
+            .join('');
+        return `<div class="putus${S.tampil ? ' selesai' : ''}">
+          <section class="panggung">
+            <p class="perkara">${c[0]}</p>
+            <h2 id="status" aria-live="polite">${s.us ? T('The jury has voted', 'Juri telah memberikan suara') : T('The judges have voted', 'Majelis hakim telah bermusyawarah')}</h2>
+            <div class="kotak" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+            <div class="bilik ${s.us ? 'us' : 'id'}">${kartu}</div>
+            <div class="hitung"><div><b id="h1">${S.tampil ? n : 0}</b>${s.g1}</div><div><b id="h0">${S.tampil ? s.akhir.length - n : 0}</b>${s.g0}</div></div>
+            <button data-a="skip" class="lewati">${T('Skip to verdict', 'Langsung ke putusan')}</button>
+          </section>
+          <div class="hasil">
+            <section class="amar">
+              <p>${T('Verdict', 'Amar Putusan')}</p>
+              <div class="stempel">${v}</div>${hukuman(v)}${!s.us && n > 0 && n < s.akhir.length ? `<p><small>${T('A dissenting opinion is recorded in the judgment.', 'Pendapat berbeda (dissenting opinion) dimuat dalam putusan.')}</small></p>` : ''}
+              <p><b>${c[1]}</b>. ${c[2]}</p>
+              ${h ? `<div class="nasib n${h[0] + 1}">${h[1]}</div>` : pemenangDuel(v)}
+            </section>
+            <div class="duel">${DUEL() ? [0, 1].map((i) => `<div class="pihak"><b>${namaSisi(i)}</b><div class="angka">${(S.skor || [0, 0])[i]}</div><small>${T('Sustained objections', 'Keberatan diterima')}: ${S.ok[i]}</small></div>`).join('') : pihak}</div>
+            <section class="box"><h2>${T('3 decisive turning points', '3 Titik Balik Paling Menentukan')}</h2><ol class="time">${top.map((l) => `<li><b>${T('Round', 'Ronde')} ${l.ronde}</b><br>${l.teks}</li>`).join('')}</ol></section>
+            <section class="rahasia"><b>${T('Sealed file: what really happened', 'Berkas tersegel: yang sebenarnya terjadi')}</b><p>${c[5]}</p></section>
+            ${recap(ROLE(0))}${S.mode == 2 ? recap(1) : ''}
+            <div class="row mulai">${btn('ulang', T('Replay the vote', 'Putar ulang pemungutan suara'))}${btn('menu', T('New trial', 'Sidang baru'), 1)}</div>
+          </div>
+        </div>`;
+      }
+      function jalankanPutusan() {
+        waktuSuara.forEach(clearTimeout);
+        waktuSuara = [];
+        const el = document.querySelector('.putus');
+        if (!el || S.tampil) return;
+        if (matchMedia('(prefers-reduced-motion:reduce)').matches) {
+          S.tampil = 1;
+          el.classList.add('selesai');
+          S.tampil = 1;
+          save();
+          return render();
+        }
+        const s = suara(),
+          kartu = [...el.querySelectorAll('.suara')],
+          status = el.querySelector('#status'),
+          jeda = s.us ? 520 : 1500,
+          nanti = (ms, f) => waktuSuara.push(setTimeout(f, ms)),
+          isi = (k, ya) => {
+            k.classList.remove('ya', 'tidak');
+            k.classList.add(ya ? 'ya' : 'tidak', 'buka');
+            k.querySelector('.muka b').textContent = ya ? s.g1 : s.g0;
+          },
+          hitung = () => {
+            el.querySelector('#h1').textContent = el.querySelectorAll('.suara.ya.buka').length;
+            el.querySelector('#h0').textContent = el.querySelectorAll('.suara.tidak.buka').length;
+          };
+        kartu.forEach((k) => k.classList.remove('buka'));
+        hitung();
+        el.classList.add('berunding');
+        status.textContent = s.us
+          ? T('The jury retires to deliberate…', 'Juri meninggalkan ruangan untuk berunding…')
+          : T('The judges are deliberating…', 'Majelis hakim sedang bermusyawarah…');
+        for (let i = 0; i < 14; i++) nanti(i * 190, () => beep(90 + i * 4, 0.09, 'triangle'));
+        let t = 3000;
+        nanti(t, () => {
+          el.classList.remove('berunding');
+          status.textContent = s.us
+            ? T('First ballot', 'Pemungutan suara pertama')
+            : DUEL()
+              ? T("The judges' cards are opening", 'Kartu hakim dibuka satu per satu')
+              : T('Each judge casts a vote', 'Setiap hakim menyatakan pendapat');
+        });
+        const bilik = el.querySelector('.bilik');
+        kartu.forEach((k, i) => {
+          const akhir = i == kartu.length - 1,
+            tahan = akhir ? 2600 : s.us ? 550 : 1100 + i * 250;
+          t += s.us ? 350 : 900;
+          nanti(t, () => {
+            bilik.classList.add('sorot');
+            k.classList.add('tegang');
+            status.textContent = akhir
+              ? T('The last card…', 'Kartu terakhir…')
+              : `${T('Opening card', 'Membuka kartu')} ${i + 1}…`;
+            for (let d = 0; d < tahan - 200; d += akhir ? 420 : 520) {
+              nanti(d, () => beep(70, 0.1, 'sine'));
+              nanti(d + 140, () => beep(62, 0.1, 'sine'));
+            }
+          });
+          t += tahan;
+          nanti(t, () => {
+            k.classList.remove('tegang');
+            k.classList.add('kilat');
+            bilik.classList.remove('sorot');
+            isi(k, s.awal[i]);
+            hitung();
+            status.textContent = s.awal[i] ? s.g1 + '!' : s.g0 + '!';
+            beep(s.awal[i] ? 620 : 330, 0.3, 'square');
+          });
+        });
+        if (s.us && s.awal.some((x, i) => x != s.akhir[i])) {
+          t += 1400;
+          nanti(t, () => {
+            status.textContent = T(
+              'A verdict must be unanimous. Arguing…',
+              'Putusan harus bulat. Juri berdebat lagi…',
+            );
+            el.classList.add('berunding');
+          });
+          t += 2200;
+          nanti(t, () => {
+            el.classList.remove('berunding');
+            status.textContent = T('Final ballot', 'Pemungutan suara akhir');
+          });
+          s.akhir.forEach((ya, i) => {
+            if (ya == s.awal[i]) return;
+            t += 320;
+            nanti(t, () => {
+              isi(kartu[i], ya);
+              hitung();
+              beep(700, 0.08, 'sine');
+            });
+          });
+        }
+        t += 1300;
+        nanti(t, () => (status.textContent = T('All rise.', 'Hadirin dimohon berdiri.')));
+        t += 1700;
+        nanti(t, () => {
+          S.tampil = 1;
+          save();
+          el.classList.add('selesai', 'ketuk');
+          status.textContent = T('The verdict has been read', 'Putusan telah dibacakan');
+          gavel();
+          nanti(420, gavel);
+          el.querySelector('.amar').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          if ((hasilPemain() || [0])[0] == 1) konfeti(el.querySelector('.amar'));
+        });
+      }
+      function konfeti(el) {
+        for (let i = 0; i < 60; i++) {
+          const p = document.createElement('i');
+          p.className = 'konfeti';
+          p.style.cssText = `left:${(i * 37) % 100}%;background:${['#e0245e', '#2f7ae0', '#f2c230', '#2f9a55'][i % 4]};animation-delay:${(i % 12) * 0.08}s`;
+          el.appendChild(p);
+        }
+      }
+      // saat mencari, semua kategori ikut dicari
+      function saring() {
+        const q = String(S.cari || '').trim().toLowerCase();
+        let n = 0;
+        document.querySelectorAll("#app [data-a^='ci:']").forEach((b) => {
+          const i = +b.dataset.a.slice(3),
+            x = BOOK[S.sys][S.lang][i],
+            ok = q ? [x[0], x[1], ...x[4].map((w) => w[0])].join(' ').toLowerCase().includes(q) : ada(i);
+          b.style.display = ok ? '' : 'none';
+          if (ok) n++;
+        });
+        const k = document.getElementById('kosong');
+        if (k) k.hidden = n > 0;
+      }
+      function render() {
+        if (!KASUS.length) {
+          document.getElementById('app').innerHTML =
+            '<p style="padding:24px;text-align:center"><b>kasus.js tidak termuat.</b><br>Taruh kasus.js dan ucapan.js satu folder dengan file HTML ini, lalu muat ulang.</p>';
+          return;
+        }
+        if (S.screen == 'setup') {
+          if (S.gm == 'duel') {
+            Object.assign(S, { mode: 2, diff: 2 });
+            if (KASUS[S.ci].kunci != null) S.ci = KASUS.findIndex((k, i) => ada(i));
+          } else S.mode = 1;
+        }
+        document.documentElement.dataset.sys = S.sys;
+        document.documentElement.lang = S.lang;
+        let h = `<header><h1>${GAVEL} Final Objection</h1>${btn('lang:id', 'ID', S.lang == 'id')}${btn('lang:en', 'EN', S.lang == 'en')}<button data-a="mute" aria-label="${T('Sound', 'Suara')}">${ico('<path d="M4 9v6h4l5 4V5L8 9z"/>' + (S.mute ? '<path d="M17 9l5 6M22 9l-5 6"/>' : '<path d="M17 9q3 3 0 6"/>'))}</button>${S.screen == 'play' ? btn('focus', S.focus ? T('Exit courtroom mode', 'Keluar mode sidang') : T('Courtroom mode', 'Mode sidang'), S.focus) : ''}<details class="menu"${arm ? ' open' : ''}><summary aria-label="Menu">☰</summary><div>${S.screen == 'play' ? btn('ev', S.noev ? T('Events: off', 'Kejadian: mati') : T('Events: on', 'Kejadian: nyala'), !S.noev) : btn('full', T('Full screen', 'Layar penuh'))}${btn('exp', T('Export log', 'Ekspor Log'))}${btn('reset', arm ? T('Tap again to reset', 'Ketuk lagi untuk reset') : T('Reset session', 'Reset Sesi'))}</div></details></header>`;
+        if (S.screen == 'setup') {
+          const c = C();
+          h +=
+            `<h2>1. ${T('Court style', 'Gaya sidang')}</h2><div class="row">${btn('sys:us', T('American (jury)', 'Amerika (juri)'), S.sys == 'us')}${btn('sys:id', T('Indonesian (judges)', 'Indonesia (majelis hakim)'), S.sys == 'id')}</div><h2>2. ${T('Case', 'Perkara')}</h2><div class="row">${[T('All', 'Semua'), T('Famous', 'Populer'), 'Marvel', T('Silly', 'Kocak'), T('Tales', 'Dongeng'), T('Heavy', 'Berat'), 'DC'].map((n, i) => btn('cat:' + i, n, (S.cat || 0) == i)).join('')}</div><input id="cari" type="search" value="${bersih(S.cari)}" placeholder="${T('Search case or person', 'Cari perkara atau tokoh')}" aria-label="${T('Search case or person', 'Cari perkara atau tokoh')}"><p id="kosong" hidden>${T('No case matches. Try another name.', 'Tidak ada perkara yang cocok. Coba nama lain.')}</p><div class="list">${BOOK[S.sys][S.lang].map((x, i) => (btn('ci:' + i, `${x[0]}<small>${x[1]}</small><small><b>${x[6] == 0 ? T('Prosecutor only', 'Hanya jaksa') : x[6] == 1 ? T('Defense only', 'Hanya pengacara') : T('Either side', 'Bisa dua peran')}</b></small>`, S.ci == i))).join('')}</div><div class="box"><b>${c[1]}</b><p>${c[2]}</p></div>${btn('file', folder('', 26) + ' ' + (S.file ? T('Close case file', 'Tutup berkas') : T('Read case file', 'Baca berkas perkara')))}${S.file ? dossier() : ''}` +
+            `<h2>3. ${T('Players and role', 'Pemain dan peran')}</h2><div class="row">${btn('mode:1', '1P vs AI', S.mode == 1)}${btn('mode:2', T('2P Local Duel', '2P Duel Lokal'), S.mode == 2, c[6] != null)}</div>` +
+            (S.mode == 1
+              ? `<div class="row pilih-peran">${tombolPeran(0, c[6] == 1)}${tombolPeran(1, c[6] == 0)}</div>`
+              : `<p>${T('Player 1 prosecutes, Player 2 defends.', 'Pemain 1 Penuntut, Pemain 2 Pembela.')}</p>`) +
+            (S.mode == 1
+              ? `<div class="row"><label>${T('Your name', 'Nama Anda')}<input id="me" maxlength="40" value="${S.me || ''}" placeholder="${T('You', 'Anda')}"></label><label>${T('Your opponent', 'Lawan Anda')}<select id="foe" style="display:block;width:100%;min-height:44px;font:inherit"><option value="">${nm(1 - S.role)}</option>${Object.entries(
+                  GRUP,
+                )
+                  .map(
+                    ([g, a]) =>
+                      `<optgroup label="${g}">${a.map((x) => `<option>${x}</option>`).join('')}</optgroup>`,
+                  )
+                  .join('')}</select></label></div>`
+              : `<div class="row">${[0, 1].map((i) => `<label>${title(i)}<input id="n${i}" maxlength="40" value="${(S.pl && S.pl[i]) || ''}"></label>`).join('')}</div>`) +
+            `${profil()}<h2>4. ${T('Difficulty', 'Kesulitan')}</h2><div class="list">${RNAME()
+              .map((n, i) =>
+                btn(
+                  'diff:' + i,
+                  `<b>${ik('bintang', 'penuh').repeat(i + 1)} ${n}</b><small>${RINFO()[i]}</small>`,
+                  S.diff == i,
+                ),
+              )
+              .join(
+                '',
+              )}</div><div class="row mulai">${btn('start', T('Open court', 'Buka persidangan'), 1)}</div>`;
+        } else if (S.screen == 'prep' || S.screen == 'preppass') {
+          h += prepView();
+        } else if (S.screen == 'pass') {
+          const p = S.s + 1;
+          h += `<div class="curtain">${GAVEL}<h2>${T(`Hand the device to Player ${p}`, `Berikan perangkat ke Pemain ${p}`)}</h2><p>${side(S.s)}</p>${DUEL() ? `<p><b>${S.sys == 'us' ? T('US court: the prosecution goes first. 12 jurors must be unanimous; a gap under 10 points is a hung jury.', 'Pengadilan Amerika: jaksa mulai duluan. 12 juri harus bulat; selisih di bawah 10 poin berarti juri buntu.') : T(`Indonesian court: the prosecutor goes first. ${JML()} judge(s) decide by majority; a tied score favours the defendant.`, `Pengadilan Indonesia: penuntut umum mulai duluan. ${JML()} hakim memutus dengan suara terbanyak; skor seri menguntungkan terdakwa.`)}</b><br><small>${T('Riskier moves score more (see +number). Correct objection +15, wrong objection costs points, 2 wins in a row +5.', 'Langkah berisiko bernilai lebih besar (lihat +angka). Keberatan tepat +15, keberatan meleset kena potong, menang 2x beruntun +5.')}</small></p>` : ''}${btn('open', T('Tap to open your turn', 'Ketuk untuk membuka giliran'), 1)}</div>`;
+        } else if (S.screen == 'play') {
+          const c = C();
+          h += `<h2>${c[0]}: ${c[1]} <small>${T('Round', 'Ronde')} ${S.r}/${RONDE()}, ${T('turn of', 'giliran')} ${side(S.s)}</small></h2><div class="court"><div><canvas id="rm" width="1440" height="980" role="img" aria-label="${T('Isometric courtroom', 'Ruang sidang isometrik')}"></canvas>${hud()}</div><div class="side">${S.focus ? `<button class="handle" data-a="hide" aria-expanded="${!S.hide}">${ico(S.hide ? '<path d="M5 15l7-7 7 7"/>' : '<path d="M5 9l7 7 7-7"/>')} ${S.hide ? T('Raise panel', 'Naikkan panel') : T('Lower panel', 'Turunkan panel')}</button>` : ''}${panel()}</div></div>`;
+        } else h += endView();
+        document.getElementById('app').className =
+          S.screen == 'play' ? 'play' + (S.focus ? ' focus' + (S.hide ? ' nopanel' : '') : '') : '';
+        document.documentElement.dataset.lv = ATUR().neraca === 0 ? 3 : S.diff;
+        h = hiasMode(h);
+        document.getElementById('app').innerHTML = h;
+        saring();
+        drawRoom();
+        jalankanPutusan();
+        const lg = document.getElementById('log');
+        if (lg) lg.scrollTop = 1e6;
+        save();
+      }
+      document.getElementById('app').onclick = (e) => {
+        const b = e.target.closest('[data-a]');
+        if (!b) return;
+        const [a, v] = b.dataset.a.split(':'),
+          n = +v;
+        if (a != 'reset') arm = 0;
+        if (S.gm == 'latih' && ['m', 'o', 'ai', 'mv', 'obj'].includes(a)) SNAP = JSON.stringify(S);
+        if (a.startsWith('st_')) {
+          S.set = S.set || {};
+          S.set[a.slice(3)] = v == 'auto' ? undefined : n;
+        } else if (a == 'gm') {
+          S.gm = v;
+          if (v == 'latih') S.diff = 0;
+        } else if (a == 'hal') S.hal = n;
+        else if (a == 'hukum') S.hukum = n;
+        else if (a == 'bab') {
+          const lv = levels(sisi()).findIndex((l) => l.kasus.includes(n));
+          Object.assign(S, {
+            lv: Math.max(0, lv),
+            gm: 'cerita',
+            ci: n,
+            role: sisi(),
+            mode: 1,
+            diff: KASUS[n].spesial !== undefined ? (lv < 3 ? 1 : 2) : lv < 3 ? 1 : lv < 7 ? 2 : 3,
+            dicatat: 0,
+            chatKasus: n,
+          });
+          SNAP = null;
+          prepStart(0);
+        } else if (a == 'sisi') S.sisi = n;
+        else if (a == 'undo') {
+          S = JSON.parse(SNAP);
+          SNAP = null;
+        } else if (a == 'lang') S.lang = v;
+        else if (a == 'sys') {
+          if (v != S.sys) {
+            Object.assign(S, { sys: v, ci: 0, screen: 'setup' });
+          }
+        } else if (['mode', 'role', 'diff', 'ci', 'cat'].includes(a)) S[a] = n;
+        else if (a == 'full') {
+          const d = document,
+            el = d.documentElement;
+          if (d.fullscreenElement || d.webkitFullscreenElement) {
+            (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+          } else {
+            const fail = () => {
+              b.textContent = T('Not available here', 'Tidak bisa di sini');
+            };
+            const f = el.requestFullscreen || el.webkitRequestFullscreen;
+            if (f) {
+              const r = f.call(el);
+              if (r) r.catch(fail);
+            } else fail();
+          }
+          return;
+        } else if (a == 'focus') {
+          S.focus = !S.focus;
+          const d = document,
+            el = d.documentElement,
+            on = d.fullscreenElement || d.webkitFullscreenElement,
+            f = S.focus
+              ? !on && (el.requestFullscreen || el.webkitRequestFullscreen)
+              : on && (d.exitFullscreen || d.webkitExitFullscreen);
+          if (f) {
+            const r = f.call(S.focus ? el : d);
+            if (r) r.catch(() => {});
+          }
+        } else if (a == 'hide') S.hide = !S.hide;
+        else if (a == 'mute') S.mute = 1 - S.mute;
+        else if (a == 'ev') {
+          S.noev = !S.noev;
+          EV.cur = null;
+          EV.next = 0;
+        } else if (a == 'reset') {
+          if (arm) {
+            S = fresh({
+              sys: S.sys,
+              lang: S.lang,
+              mute: S.mute,
+              gm: S.gm,
+              lihat: S.lihat,
+              karier: S.karier,
+              runtun: S.runtun,
+              maks: S.maks,
+              set: S.set,
+              rapor: S.rapor,
+              v5: S.v5,
+              rn: S.rn,
+              sisi: S.sisi,
+              bintang: S.bintang,
+              gagal: S.gagal,
+            });
+            arm = 0;
+          } else arm = 1;
+        } else if (a == 'exp') {
+          const u = URL.createObjectURL(
+              new Blob(
+                [
+                  JSON.stringify(
+                    {
+                      sistem: S.sys,
+                      perkara: S.log ? C()[0] : null,
+                      putusan: S.screen == 'end' ? verdict() : null,
+                      log: S.log || [],
+                    },
+                    null,
+                    2,
+                  ),
+                ],
+                { type: 'application/json' },
+              ),
+            ),
+            l = document.createElement('a');
+          l.href = u;
+          l.download = 'log-sidang.json';
+          l.click();
+          setTimeout(() => URL.revokeObjectURL(u), 1000);
+        } else if (a == 'start') {
+          if (S.gm == 'latih') S.mode = 1;
+          SNAP = null;
+          prepStart(0);
+          if (ATUR().sempat === 0) {
+            // Tanpa persiapan: langsung sidang, tanpa hukuman lalai
+            S.prep = [null, null];
+            S.ps = 1;
+            prepGo();
+          }
+        } else if (a == 'pr') prepDo(v);
+        else if (a == 'jw') jawab(n);
+        else if (a == 'propen') S.screen = 'prep';
+        else if (a == 'prgo') prepGo();
+        else if (a == 'tab') {
+          S.tab = v;
+          S.hide = false;
+        } else if (a == 'file') S.file = !S.file;
+        else if (a == 'who') S.who = n;
+        else if (a == 'ask') say(ASK()[n]);
+        else if (a == 'say') say(document.getElementById('q').value);
+        else if (a == 'open') {
+          S.screen = 'play';
+          beep(990, 0.3, 'sine');
+        } else if (a == 'm') act(moves(S.s)[n]);
+        else if (a == 'ai') aiMove();
+        else if (a == 'o') {
+          S.note = '';
+          resolve(n);
+        } else if (a == 'mv') moveTyped(document.getElementById('mv').value);
+        else if (a == 'obj') objectTyped(document.getElementById('ob').value);
+        else if (a == 'next') next();
+        else if (a == 'menu') S.screen = 'setup';
+        else if (a == 'call') S.panggil = v == 't' ? v : n;
+        else if (a == 'fk') ajukan(n);
+        else if (a == 'skip') S.tampil = 1;
+        else if (a == 'ulang') S.tampil = 0;
+        if (a == 'gm' || a == 'menu') S.hal = 0;
+        if (['start', 'bab', 'prgo'].includes(a) || (a == 'pr' && v == 'x')) S.hukum = 0;
+        if (['hal', 'hukum', 'start', 'prgo'].includes(a) || (a == 'pr' && v == 'x')) scrollTo(0, 0);
+        if (a == 'cat') S.cari = '';
+        if (a == 'cat' && !ada(S.ci)) S.ci = KASUS.findIndex((k, i) => ada(i));
+        if (S.screen == 'setup' && C()[6] != null) {
+          S.role = C()[6];
+          S.mode = 1;
+        }
+        render();
+      };
+      document.getElementById('app').onkeydown = (e) => {
+        const kirim = { mv: moveTyped, ob: objectTyped }[e.target.id];
+        if (e.key == 'Enter' && kirim) {
+          kirim(e.target.value);
+          render();
+        } else if (e.key == 'Enter' && e.target.id == 'q') {
+          say(e.target.value);
+          render();
+          document.getElementById('q').focus();
+        }
+      };
+      document.getElementById('app').oninput = (e) => {
+        const id = e.target.id,
+          v = bersih(e.target.value);
+        if (id == 'cari') {
+          S.cari = v;
+          saring();
+        } else if (id == 'me') S.me = v;
+        else if (id == 'foe') {
+          if (v) {
+            S.foe = v;
+            render();
+            return;
+          }
+        } else if (id == 'n0' || id == 'n1') {
+          S.pl = S.pl || [];
+          S.pl[+id[1]] = v;
+        } else return;
+        save();
+      };
+      document.getElementById('app').addEventListener('keydown', (e) => {
+        const f = { mv: moveTyped, ob: objectTyped }[e.target.id];
+        if (e.key == 'Enter' && f) {
+          f(e.target.value);
+          render();
+        }
+      });
+      // Mode bebas sudah dihapus
+      if (S.gm != 'cerita' && S.gm != 'duel') S.gm = 'latih';
+      render();
+      addEventListener('resize', () => {
+        if (S.screen == 'play') drawRoom();
+      });
+      if (!matchMedia('(prefers-reduced-motion:reduce)').matches)
+        setInterval(() => {
+          // lewati gambar ulang bila ruang sidang tidak terlihat
+          const r = document.getElementById('rm')?.getBoundingClientRect();
+          const terlihat = r && r.bottom > 0 && r.top < innerHeight && !document.getElementById('awal');
+          if (S.screen == 'play' && !document.hidden && terlihat) {
+            G.rt = performance.now() / 1000;
+            drawRoom();
+          }
+        }, 80);
+    </script>
+    <script>
+      // Cutscene chat HP: pembuka karier, perkara baru, dan naik level
+      let chatAktif = null;
+      function chatHP(kontak, pesan, tombol) {
+        chatAktif?.remove();
+        const el = (chatAktif = document.createElement('div'));
+        el.className = 'hp-latar';
+        el.innerHTML = `<div class="hp" role="dialog" aria-modal="true" aria-label="Chat ${kontak}"><header>${ik('atasan')}<b>${kontak}</b><button data-c="lewati">${T('Skip', 'Lewati')}</button></header><div class="hp-isi" aria-live="polite"></div><button class="hp-lanjut" data-c="lanjut"></button></div>`;
+        document.body.append(el);
+        const isi = el.querySelector('.hp-isi'),
+          lanjut = el.querySelector('.hp-lanjut');
+        let i = 0,
+          t;
+        const tutup = () => {
+          clearTimeout(t);
+          el.remove();
+          chatAktif = null;
+          cekChat();
+        };
+        const kirim = () => {
+          clearTimeout(t);
+          const [saya, teks] = pesan[i++];
+          isi.insertAdjacentHTML('beforeend', `<div class="gelembung${saya ? ' saya' : ''}">${teks}</div>`);
+          isi.scrollTop = isi.scrollHeight;
+          lanjut.textContent = i < pesan.length ? T('Next', 'Lanjut') : tombol;
+          if (i < pesan.length) t = setTimeout(kirim, 1400);
+        };
+        el.onclick = (e) => {
+          const c = e.target.closest('[data-c]')?.dataset.c;
+          if (c == 'lewati' || (c && i >= pesan.length)) tutup();
+          else if (i < pesan.length) kirim();
+        };
+        el.onkeydown = (e) => e.key == 'Escape' && tutup();
+        kirim();
+        lanjut.focus();
+      }
+      function cutscene(ci, lanjutkan) {
+        const k = KASUS[ci][S.lang],
+          w = k.saksi;
+        const adegan = [
+          ['🌆', k.judul, k.profil],
+          ['🚨', k.terdakwa, T('Charge: ', 'Dakwaan: ') + k.dakwaan],
+          ['🔍', k.bukti[0][0], k.kronologi.join(' ')],
+          ['🗣️', w[0][0], `“${k.keterangan[0]}”`],
+          ['🛡️', w[1][0], `“${k.keterangan[1]}”`],
+          ['⚖️', k.terdakwa, `“${k.pembelaan}”`],
+        ];
+        const el = (chatAktif = document.createElement('div')),
+          hue = (ci * 47) % 360;
+        let i = 0;
+        el.className = 'cut';
+        el.setAttribute('role', 'dialog');
+        el.setAttribute('aria-modal', 'true');
+        el.style.setProperty('--h', hue);
+        const tutup = () => {
+          el.remove();
+          chatAktif = null;
+          lanjutkan();
+        };
+        const gambar = () => {
+          const [ik, j, t] = adegan[i];
+          el.innerHTML = `<div class="cut-layar s${i}"><i>${ik}</i></div><div class="cut-teks" aria-live="polite"><h3>${j}</h3><p>${t}</p></div><div class="cut-tombol"><button data-c="lewati">${T('Skip', 'Lewati')}</button><button data-c="lanjut">${T('Next', 'Lanjut')}</button></div>`;
+          el.querySelector('[data-c="lanjut"]').focus();
+        };
+        el.onclick = (e) => {
+          if (e.target.closest('[data-c="lewati"]') || ++i >= adegan.length) tutup();
+          else gambar();
+        };
+        el.onkeydown = (e) => e.key == 'Escape' && tutup();
+        document.body.append(el);
+        gambar();
+      }
+      function cekChat() {
+        if (!window.siapMain || chatAktif || S.gm != 'cerita') return;
+        const s = sisi();
+        S.lihat = S.lihat || {};
+        if (S.chatKasus != null) {
+          const ci = S.chatKasus,
+            k = KASUS[ci][S.lang],
+            lv = Math.max(
+              0,
+              levels(s).findIndex((l) => l.kasus.includes(ci)),
+            );
+          delete S.chatKasus;
+          save();
+          cutscene(ci, () =>
+            chatHP(
+              ATASAN[lv][0],
+              [
+                [0, T('New file on your desk: ', 'Ada berkas baru di mejamu: ') + `<b>${k.judul}</b>.`],
+                [0, `${k.terdakwa}: ${k.dakwaan}`],
+                [
+                  1,
+                  s
+                    ? T('So I defend them?', 'Jadi saya membela dia?')
+                    : T('So I prosecute?', 'Jadi saya yang menuntut?'),
+                ],
+                [
+                  0,
+                  s
+                    ? T(
+                        'Yes. Everyone deserves a proper defence.',
+                        'Ya. Setiap orang berhak dibela dengan layak.',
+                      )
+                    : T('Yes. Prove it, do not guess it.', 'Ya. Buktikan, jangan menebak.'),
+                ],
+                [0, T(ATASAN[lv][2], ATASAN[lv][1])],
+              ],
+              T('Open the file', 'Buka berkas'),
+            ),
+          );
+          return;
+        }
+        if (S.screen != 'setup') return;
+        const { semua, n } = posisi(s),
+          i = n < 0 ? semua.length : n,
+          kunci = 'lv' + s,
+          nama = (x) => T(x.nama[1], x.nama[0]);
+        if (S.lihat[kunci] === undefined) {
+          S.lihat[kunci] = i;
+          save();
+          chatHP(
+            ATASAN[0][0],
+            [
+              [
+                0,
+                T('Good morning. You start today, right?', 'Selamat pagi. Hari ini kamu mulai kerja, kan?'),
+              ],
+              [1, T('Yes. I am on my way.', 'Iya. Saya sedang di jalan.')],
+              [0, T('Welcome to ', 'Selamat datang di ') + `<b>${nama(semua[0])}</b>.`],
+              [
+                0,
+                T(
+                  'The office is small and the fan is noisy, but the cases are real.',
+                  'Kantornya kecil dan kipasnya berisik, tapi perkaranya sungguhan.',
+                ),
+              ],
+              [
+                0,
+                s
+                  ? T('You will stand for the accused.', 'Tugasmu membela terdakwa.')
+                  : T('You will bring the charges.', 'Tugasmu mengajukan tuntutan.'),
+              ],
+              [1, T('Ready.', 'Siap, saya mengerti.')],
+            ],
+            T('Go to the office', 'Masuk kantor'),
+          );
+        } else if (i > S.lihat[kunci]) {
+          S.lihat[kunci] = i;
+          save();
+          const lama = semua[i - 1],
+            baru = semua[i];
+          chatHP(
+            ATASAN[i - 1][0],
+            [
+              [0, T('I heard the news from ', 'Saya sudah dengar kabar dari ') + `<b>${nama(lama)}</b>.`],
+              ...(baru
+                ? [
+                    [
+                      0,
+                      T('You are moving up to ', 'Kamu naik ke ') + `<b>${nama(baru)}</b> (Level ${i + 1}).`,
+                    ],
+                    [1, T('Thank you for everything.', 'Terima kasih atas bimbingannya.')],
+                    [
+                      0,
+                      T('Your new supervisor is ', 'Atasan barumu ') +
+                        `${ATASAN[i][0]}. ` +
+                        T(ATASAN[i][2], ATASAN[i][1]),
+                    ],
+                  ]
+                : [
+                    [
+                      0,
+                      T('You have reached the top. Well done.', 'Kamu sudah sampai di puncak. Kerja bagus.'),
+                    ],
+                    [1, T('Thank you.', 'Terima kasih.')],
+                  ]),
+            ],
+            T('Continue', 'Lanjutkan'),
+          );
+        }
+      }
+      new MutationObserver(cekChat).observe(document.getElementById('app'), { childList: true });
+      cekChat();
+    </script>
+    <script src="rapor.js"></script>
+    <script>
+      // Halaman awal: pilih mode
+      (() => {
+        const IKON_AWAL = {
+          lanjut: '<path d="M7 4l13 8-13 8z"/>',
+          cerita: '<path d="M12 6C9 4 5 4 3 5v14c2-1 6-1 9 1 3-2 7-2 9-1V5c-2-1-6-1-9 1zM12 6v14"/>',
+          latih:
+            '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+          duel: '<circle cx="7" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><path d="M2 20c0-7 10-7 10 0M12 20c0-7 10-7 10 0"/>',
+        };
+        const buka = () => {
+          document.getElementById('awal')?.remove();
+          window.siapMain = false;
+          const d = document.createElement('div'),
+            lanjut = S.screen != 'setup';
+          d.id = 'awal';
+          d.style.cssText =
+            'position:fixed;inset:0;z-index:998;overflow:auto;display:flex;background:#1f2736;color:#fff;text-align:center';
+          const tbl = (v, judul, ket, warna = '#f6efdd') =>
+            `<button data-awal="${v}" style="display:block;width:100%;margin:12px 0;padding:18px;border:0;border-radius:14px;background:${warna};color:#1f2736;font:inherit;cursor:pointer"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#b3262f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;margin:0 auto 6px">${IKON_AWAL[v]}</svg><b style="font-size:1.3em">${judul}</b><br><small>${ket}</small></button>`;
+          d.innerHTML =
+            `<div style="margin:auto;width:min(92%,420px);padding:24px 0"><h1 style="color:#e8c866">${GAVEL} Final Objection</h1><p>${T('Choose your mode', 'Pilih mode permainan')}</p>` +
+            (lanjut ? tbl('lanjut', T('Continue trial', 'Lanjutkan sidang'), C()[0], '#e8c866') : '') +
+            tbl(
+              'cerita',
+              T('Story mode', 'Mode Cerita'),
+              T(
+                'Build your career across 10 levels and collect stars.',
+                'Bangun karier 10 level dan kumpulkan bintang.',
+              ),
+            ) +
+            tbl(
+              'latih',
+              T('Training mode', 'Mode Latihan'),
+              T('Learn with guidance and retry any step.', 'Belajar dengan tuntunan, langkah bisa diulang.'),
+            ) +
+            tbl(
+              'duel',
+              T('2-player duel', 'Duel 2 Pemain'),
+              T(
+                'Offline on one device, take turns as prosecutor and defence.',
+                'Offline di satu perangkat, bergantian jadi jaksa dan pengacara.',
+              ),
+            ) +
+            `<div style="display:flex;gap:12px">${[
+              ['id', 'Bahasa Indonesia'],
+              ['en', 'English'],
+            ]
+              .map(
+                ([v, n]) =>
+                  `<button data-awal="${v}" aria-pressed="${S.lang == v}" style="flex:1;padding:12px;border-radius:14px;border:2px solid #e8c866;font:inherit;font-weight:bold;cursor:pointer;background:${S.lang == v ? '#e8c866' : 'transparent'};color:${S.lang == v ? '#1f2736' : '#fff'}">${n}</button>`,
+              )
+              .join('')}</div>` +
+            '</div>';
+          d.onclick = (e) => {
+            const v = e.target.closest('[data-awal]')?.dataset.awal;
+            if (!v) return;
+            if (v == 'id' || v == 'en') {
+              S.lang = v;
+              render();
+              return buka();
+            }
+            window.siapMain = true;
+            if (v != 'lanjut') {
+              Object.assign(S, { gm: v, screen: 'setup' });
+              if (v == 'latih') S.diff = 0;
+              render();
+            }
+            d.remove();
+            cekChat();
+          };
+          document.body.appendChild(d);
+        };
+        document.getElementById('app').addEventListener('click', (e) => {
+          if (e.target.closest('header h1')) buka();
+        });
+        buka();
+      })();
+    </script>
+  </body>
+</html>
